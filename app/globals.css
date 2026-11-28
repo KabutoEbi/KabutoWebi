@@ -7,11 +7,14 @@
 }
 
 html {
-  background: #f8fafc;
+  background: var(--color-teal-500);
+  overscroll-behavior-y: none;
 }
 
 body {
   margin: 0;
+  background: #f8fafc;
+  overscroll-behavior-y: none;
 }
 
 .result-slider {
