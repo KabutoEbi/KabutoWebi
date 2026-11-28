@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | StackStones</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <style>
+        html,
+        body {
+            background: #231f20;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        #unity-container {
+            left: 50%;
+            position: fixed;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        #unity-canvas {
+            background: #231f20;
+            display: block;
+        }
+
+        #unity-container:not(.unity-mobile) #unity-canvas {
+            aspect-ratio: 8 / 5;
+            height: auto;
+            max-width: 100vw;
+            width: 960px;
+        }
+
+        #unity-container.unity-mobile {
+            inset: 0;
+            transform: none;
+        }
+
+        #unity-container.unity-mobile #unity-canvas {
+            height: 100%;
+            width: 100%;
+        }
+
+        #unity-loading-bar {
+            display: none;
+            left: 50%;
+            position: absolute;
+            text-align: center;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+        }
+
+        #unity-loading-bar.is-visible {
+            display: block;
+        }
+
+        #unity-loading-bar img {
+            display: block;
+            height: auto;
+            margin: 0 auto 20px;
+            width: 154px;
+        }
+
+        #unity-progress-bar-empty {
+            background: #333;
+            border: 1px solid #fff;
+            border-radius: 4px;
+            height: 18px;
+            margin: 0 auto;
+            overflow: hidden;
+            width: 141px;
+        }
+
+        #unity-progress-bar-full {
+            background: #fff;
+            height: 100%;
+            transition: width 100ms;
+            width: 0;
+        }
+
+        #unity-warning {
+            display: none;
+            left: 50%;
+            position: absolute;
+            text-align: center;
+            top: 5%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        #unity-warning.is-visible {
+            display: block;
+        }
+
+        .unity-error,
+        .unity-warning-message {
+            padding: 10px;
+        }
+
+        .unity-error {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        .unity-warning-message {
+            background: #fde047;
+            color: #000;
+        }
+    </style>
+</head>
+<body class="m-0 min-h-screen overflow-hidden bg-[#231f20]">
+    <div id="unity-container" class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <canvas id="unity-canvas" class="block bg-[#231f20]" width="960" height="600" tabindex="-1"></canvas>
+        <div id="unity-loading-bar" class="absolute left-1/2 top-1/2 hidden w-[300px] -translate-x-1/2 -translate-y-1/2 text-center">
+            <img src="TemplateData/unity-logo-dark.png" alt="Unity" class="mx-auto mb-5 h-auto w-[154px]">
+            <div id="unity-progress-bar-empty">
+                <div id="unity-progress-bar-full" class="h-full w-0 bg-white transition-[width] duration-100"></div>
+            </div>
+        </div>
+        <div id="unity-warning" class="absolute left-1/2 top-[5%] hidden w-full -translate-x-1/2 text-center"></div>
+    </div>
+    <script>
+        const container = document.querySelector("#unity-container");
+        const canvas = document.querySelector("#unity-canvas");
+        const loadingBar = document.querySelector("#unity-loading-bar");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+        const warningBanner = document.querySelector("#unity-warning");
+
+        function unityShowBanner(message, type) {
+            const banner = document.createElement("div");
+            banner.textContent = message;
+            banner.className = type === "error"
+                ? "unity-error"
+                : "unity-warning-message";
+            warningBanner.appendChild(banner);
+            warningBanner.classList.add("is-visible");
+            if (type !== "error") {
+                setTimeout(() => {
+                    banner.remove();
+                    warningBanner.classList.toggle("is-visible", warningBanner.children.length > 0);
+                }, 5000);
+            }
+        }
+
+        const buildUrl = "Build";
+        const config = {
+            dataUrl: buildUrl + "/stackstones.data",
+            frameworkUrl: buildUrl + "/stackstones.framework.js",
+            codeUrl: buildUrl + "/stackstones.wasm",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "KabutoEbi",
+            productName: "StackStones",
+            productVersion: "1.1",
+            showBanner: unityShowBanner,
+        };
+
+        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            const meta = document.createElement("meta");
+            meta.name = "viewport";
+            meta.content = "width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes";
+            document.head.appendChild(meta);
+            container.classList.add("unity-mobile");
+        }
+
+        loadingBar.classList.add("is-visible");
+        const loader = document.createElement("script");
+        loader.src = buildUrl + "/stackstones.loader.js";
+        loader.onload = () => {
+            createUnityInstance(canvas, config, (progress) => {
+                progressBarFull.style.width = 100 * progress + "%";
+            }).then(() => {
+                loadingBar.classList.remove("is-visible");
+            }).catch((message) => alert(message));
+        };
+        document.body.appendChild(loader);
+    </script>
+</body>
+</html>

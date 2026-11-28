@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-club: #065f46;
+  --color-club-dark: #022c22;
+  --color-club-light: #ecfdf5;
+}
+
+html {
+  background: #f8fafc;
+}
+
+body {
+  margin: 0;
+}
+
+.result-slider {
+  box-sizing: border-box;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: max(2rem, calc((100vw - 72rem) / 2));
+  padding-right: max(2rem, calc((100vw - 72rem) / 2));
+  scroll-padding-inline: max(2rem, calc((100vw - 72rem) / 2));
+  scrollbar-width: none;
+  width: 100vw;
+}
+
+.result-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.half-court {
+  background: repeating-linear-gradient(
+    90deg,
+    #257a45 0 12.5%,
+    #2c8550 12.5% 25%
+  );
+}
+
+.center-circle {
+  aspect-ratio: 1;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 22%;
+}
+
+.penalty-area,
+.goal-area {
+  border: 2px solid #fff;
+  bottom: -2px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.penalty-area {
+  height: 36%;
+  width: 48%;
+}
+
+.goal-area {
+  height: 16%;
+  width: 22%;
+}
+
+.penalty-spot {
+  background: #fff;
+  border-radius: 50%;
+  bottom: 25%;
+  height: 0.5rem;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 0.5rem;
+}
+
+.penalty-arc {
+  border: 2px solid #fff;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  bottom: 36%;
+  box-sizing: border-box;
+  height: 7%;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 16%;
+}
+
+.corner-arc {
+  aspect-ratio: 1;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  bottom: -4%;
+  position: absolute;
+  width: 4.5%;
+}
+
+.corner-arc-left {
+  left: -2.25%;
+}
+
+.corner-arc-right {
+  right: -2.25%;
+}
+
+@media (max-width: 40rem) {
+  .result-slider {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    scroll-padding-inline: 1rem;
+  }
+}
