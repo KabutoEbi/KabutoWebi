@@ -7,7 +7,9 @@
         "description": "このサイトです．",
         "technologies": ["TypeScript", "Next.js"],
         "isInDevelopment": false,
-        "urls": []
+        "urls": [
+          {"label": "GitHub","url": "https://github.com/KabutoEbi/KabutoWebi","IsExternal": true}
+        ]
       },
       {
         "title": "Procon37_Kyogi",
