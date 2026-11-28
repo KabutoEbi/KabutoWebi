@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Header from "./_components/Header";
 import Footer from "./_components/Footer";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   title: "KabutoWebi",
@@ -14,12 +15,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="ja">
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
-        <Header />
-        {children}
-        <Footer />
-      </body>
-    </html>
+    <>
+      <html lang="ja">
+        <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+          <Header />
+          {children}
+          <Footer />
+        </body>
+      </html>
+      <Analytics />
+    </>
   );
 }
