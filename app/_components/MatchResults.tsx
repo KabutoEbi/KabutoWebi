@@ -90,7 +90,7 @@ export default function MatchResults() {
             key={`${result.dayOffset}-${result.opponent}`}
           >
             <article>
-              <header className="grid grid-cols-[6.5rem_1fr] border-b border-slate-200 bg-slate-50">
+              <header className="grid grid-cols-[6.5rem_1fr] border-b border-slate-200 bg-teal-500">
                 <div className="flex flex-col items-center justify-center border-r border-slate-200 p-4 text-center">
                   <time
                     className="text-[1.75rem] leading-none font-black tracking-tight"
@@ -98,7 +98,7 @@ export default function MatchResults() {
                   >
                     {displayedDate.date}
                   </time>
-                  <span className="mt-1 text-sm font-bold text-slate-500">
+                  <span className="mt-1 text-sm font-bold text-black">
                     {displayedDate.day}
                   </span>
                 </div>
@@ -106,7 +106,7 @@ export default function MatchResults() {
                   <strong className="text-base font-extrabold">
                     {result.competition}
                   </strong>
-                  <span className="text-sm text-slate-500">{result.round}</span>
+                  <span className="text-sm text-black">{result.round}</span>
                 </div>
               </header>
 

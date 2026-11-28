@@ -3,9 +3,9 @@ import Image from "next/image";
 
 export default function Header() {
   return (
-    <header className="border-b border-slate-200 bg-white/95 px-4 py-5 text-center shadow-sm backdrop-blur">
+    <header className="border-b border-slate-200 bg-teal-500 px-4 py-5 text-center shadow-sm backdrop-blur">
       <Link
-        className="inline-flex items-center gap-3 text-5xl font-black tracking-tight text-slate-950 no-underline sm:text-4xl"
+        className="inline-flex items-center gap-3 text-5xl font-black tracking-tight text-white no-underline sm:text-4xl"
         href="/"
       >
         <Image
@@ -29,7 +29,7 @@ export default function Header() {
           ["/manager", "監督"],
         ].map(([href, label]) => (
           <Link
-            className="rounded-full px-3 py-2 text-sm font-semibold text-slate-600 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club sm:px-4 sm:text-base"
+            className="rounded-full px-3 py-2 text-sm font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club sm:px-4 sm:text-base"
             href={href}
             key={href}
           >
