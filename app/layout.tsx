@@ -15,15 +15,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <>
-      <html lang="ja">
-        <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
-          <Header />
-          {children}
-          <Footer />
-        </body>
-      </html>
+  <html lang="ja">
+    <body className="flex min-h-screen flex-col">
+      <Header />
+      <div className="flex-1">{children}</div>
+      <Footer />
       <Analytics />
-    </>
-  );
+    </body>
+  </html>
+);
 }
