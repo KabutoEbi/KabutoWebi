@@ -4,8 +4,8 @@ import Header from "./_components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "My portfolio website",
+  title: "KabutoWebi",
+  description: "KabutoEbiのポートフォリオサイトです．",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
