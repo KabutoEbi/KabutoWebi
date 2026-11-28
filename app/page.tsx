@@ -1,6 +1,9 @@
 import Link from "next/link";
+import fs from "node:fs";
+import path from "node:path";
 import newsData from "../data/news.json";
-import MatchResults from "./_components/MatchResults";
+import MatchResults from "./_components/MatchResults"
+import TeamPhoto from "./_components/TeamPhoto";
 
 const pageLinks = [
   {
@@ -26,16 +29,22 @@ const pageLinks = [
 ];
 
 export default function Home() {
+  const directory = path.join(
+    process.cwd(),
+    "public",
+    "images",
+    "team_photo"
+  );
+
+  const images = fs
+    .readdirSync(directory)
+    .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
+    .sort()
+    .map((file) => `/images/team_photo/${file}`);
+
   return (
     <main>
-      <section
-        className="flex min-h-56 w-full items-center justify-center bg-gradient-to-br from-slate-950 via-slate-800 to-club-dark text-white sm:aspect-[16/5] sm:min-h-0"
-        aria-label="チーム写真の予定地"
-      >
-        <span className="rounded-full border border-white/40 bg-white/5 px-5 py-3 text-sm font-bold tracking-[0.24em] backdrop-blur-sm">
-          TEAM PHOTO
-        </span>
-      </section>
+      <TeamPhoto images={images} />
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-8 sm:py-14">
         <section aria-labelledby="results-title">

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import iconImage from "../../images/icon.png";
-import roadbikeImage from "../../images/roadbike.png";
+import iconImage from "../../public/images/icon.png";
+import roadbikeImage from "../../public/images/roadbike.png";
 import CopyEmailButton from "./CopyEmailButton";
 
 const techStack = [
@@ -85,12 +85,9 @@ export default function ManagerPage() {
         <section className={`${cardClass} relative`}>
           <CopyEmailButton />
           <h2 className="mb-4 text-xl font-extrabold">メールアドレス</h2>
-          <a
-            className="inline-block [overflow-wrap:anywhere] rounded-lg text-club underline decoration-club/30 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-club"
-            href="mailto:kabutoebi1729@gmail.com"
-          >
+          <p className="[overflow-wrap:anywhere] text-slate-600">
             kabutoebi1729@gmail.com
-          </a>
+          </p>
         </section>
 
         <section className={cardClass}>
