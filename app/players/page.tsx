@@ -163,9 +163,6 @@ export default function PlayersPage() {
         </div>
       </section>
       <section className="mt-12" aria-labelledby="player-list-title">
-        <h2 className="text-2xl font-black" id="player-list-title">
-          選手一覧
-        </h2>
         <div className="mt-5 grid gap-10">
           {teams.map((team) => {
             const teamWorks = worksByTeam[team] ?? [];
