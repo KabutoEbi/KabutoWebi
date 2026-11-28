@@ -59,11 +59,11 @@ export default function Home() {
         <section aria-labelledby="news-title">
           <div className="border-b border-slate-200 pb-3">
             <h2 className="text-2xl font-black tracking-tight" id="news-title">
-              サイトのお知らせ
+              お知らせ
             </h2>
           </div>
           <ul className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
-            {newsData.news.map((item) => (
+            {newsData.news.slice(0, 10).map((item) => (
               <li
                 className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:items-baseline sm:gap-6"
                 key={`${item.date}-${item.text}`}

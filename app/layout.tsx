@@ -6,6 +6,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "KabutoWebi",
   description: "KabutoEbiのポートフォリオサイトです．",
+  icons: {
+    icon: "/images/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
