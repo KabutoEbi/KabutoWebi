@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-club: #065f46;
-  --color-club-dark: #022c22;
-  --color-club-light: #ecfdf5;
+  --color-club: #0d9488;
+  --color-club-dark: #042f2e;
+  --color-club-light: #f0fdfa;
 }
 
 html {
@@ -14,6 +14,7 @@ html {
 body {
   margin: 0;
   background: #f8fafc;
+  color: #0f172a;
   overscroll-behavior-y: none;
 }
 
@@ -113,8 +114,8 @@ body {
 
 @media (max-width: 40rem) {
   .result-slider {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    scroll-padding-inline: 1rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    scroll-padding-inline: 0.75rem;
   }
 }

@@ -24,17 +24,17 @@ export default function UniformsPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
-      <h1 className="text-3xl font-black tracking-tight">ユニフォーム</h1>
+    <main className="mx-auto max-w-6xl px-4 py-9 sm:px-8 sm:py-14">
+      <h1 className="border-l-4 border-teal-500 pl-3 text-3xl font-black tracking-tight">ユニフォーム</h1>
       {uniformGroups.map((group) => (
         <section className="mt-10" key={group.title}>
-          <h2 className="border-b border-slate-200 pb-3 text-xl font-extrabold">
+          <h2 className="pb-3 text-xl font-extrabold">
             {group.title}
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {group.uniforms.map((src, index) => (
               <article
-                className="rounded-2xl border border-slate-200 bg-white p-4"
+                className="border-t-4 border-teal-500 bg-white p-3 ring-1 ring-slate-200 sm:p-4"
                 key={src}
               >
                 <h3 className="mb-3 text-base font-bold">

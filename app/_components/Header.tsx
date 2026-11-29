@@ -3,25 +3,26 @@ import Image from "next/image";
 
 export default function Header() {
   return (
-    <header className="border-b border-slate-200 bg-teal-500 px-4 py-5 text-center shadow-sm backdrop-blur">
-      <Link
-        className="inline-flex items-center gap-3 text-5xl font-black tracking-tight text-white no-underline sm:text-4xl"
-        href="/"
-      >
-        <Image
-          src="/images/emblem.png"
-          alt="FC. KabutoEbiのエンブレム"
-          width={45}
-          height={45}
-          className="h-10 w-10 object-contain sm:h-12 sm:w-12"
-        />
-        FC. KabutoEbi
-      </Link>
+    <header className="border-b-4 border-teal-950 bg-teal-500 text-white">
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-5">
+        <Link
+          className="mx-auto flex w-fit items-center gap-3 text-2xl font-black tracking-tight text-white no-underline sm:text-4xl"
+          href="/"
+        >
+          <Image
+            src="/images/emblem.png"
+            alt="FC. KabutoEbiのエンブレム"
+            width={48}
+            height={48}
+            className="size-11 object-contain sm:size-14"
+          />
+          <span>FC. KabutoEbi</span>
+        </Link>
 
-      <nav
-        className="mt-4 flex flex-wrap justify-center gap-1 sm:gap-2"
-        aria-label="メインメニュー"
-      >
+        <nav
+          className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 sm:mx-auto sm:flex sm:w-fit sm:gap-2"
+          aria-label="メインメニュー"
+        >
         {[
           ["/uniforms", "ユニフォーム"],
           ["/players", "選手一覧"],
@@ -29,14 +30,15 @@ export default function Header() {
           ["/manager", "監督"],
         ].map(([href, label]) => (
           <Link
-            className="rounded-full px-3 py-2 text-sm font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club sm:px-4 sm:text-base"
+            className="px-3 py-2.5 text-center text-sm font-bold whitespace-nowrap text-white no-underline focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-base"
             href={href}
             key={href}
           >
             {label}
           </Link>
         ))}
-      </nav>
+        </nav>
+      </div>
     </header>
   );
 }

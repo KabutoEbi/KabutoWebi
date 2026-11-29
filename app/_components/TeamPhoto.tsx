@@ -31,11 +31,8 @@ export default function TeamPhoto({ images }: Props) {
   if (images.length === 0) return null;
 
   return (
-    <section
-      className="w-full bg-white py-4"
-      aria-label="チーム写真"
-    >
-      <div className="flex w-full items-center">
+    <section className="w-full bg-teal-950 py-3 sm:py-5" aria-label="チーム写真">
+      <div className="relative mx-auto flex w-full max-w-7xl items-center px-0 sm:px-4">
 
         {/* 前の写真 */}
         <button
@@ -43,10 +40,10 @@ export default function TeamPhoto({ images }: Props) {
           onClick={prev}
           disabled={images.length <= 1}
           aria-label="前の写真"
-          className="flex w-[8%] shrink-0 cursor-pointer items-center justify-center text-slate-600 transition hover:text-black disabled:opacity-30 sm:w-[15%] lg:w-[20%]"
+          className="absolute left-2 z-10 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-teal-950/75 text-white disabled:opacity-30 sm:static sm:size-auto sm:w-[12%] sm:bg-transparent lg:w-[16%]"
         >
           <svg
-            className="h-8 w-8"
+            className="size-7 sm:size-9"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -57,7 +54,7 @@ export default function TeamPhoto({ images }: Props) {
         </button>
 
         {/* スライド画像 */}
-        <div className="min-w-0 flex-1 overflow-hidden">
+        <div className="min-w-0 flex-1 overflow-hidden border-y-4 border-teal-500 sm:border-4">
           <div
             className="flex transition-transform duration-1000 ease-in-out"
             style={{
@@ -71,8 +68,8 @@ export default function TeamPhoto({ images }: Props) {
                   alt={`チーム写真 ${i + 1}`}
                   width={0}
                   height={0}
-                  sizes="100vw"
-                  className="block h-auto w-full"
+                  sizes="(max-width: 1280px) 100vw, 1024px"
+                  className="block h-[clamp(13rem,45vw,32rem)] w-full object-cover"
                   priority={i === 0}
                 />
               </div>
@@ -86,10 +83,10 @@ export default function TeamPhoto({ images }: Props) {
           onClick={next}
           disabled={images.length <= 1}
           aria-label="次の写真"
-          className="flex w-[8%] shrink-0 cursor-pointer items-center justify-center text-slate-600 transition hover:text-black disabled:opacity-30 sm:w-[15%] lg:w-[20%]"
+          className="absolute right-2 z-10 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-teal-950/75 text-white disabled:opacity-30 sm:static sm:size-auto sm:w-[12%] sm:bg-transparent lg:w-[16%]"
         >
           <svg
-            className="h-8 w-8"
+            className="size-7 sm:size-9"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -101,7 +98,7 @@ export default function TeamPhoto({ images }: Props) {
       </div>
 
       {/* インジケーター */}
-      <div className="mt-4 flex justify-center gap-2">
+      <div className="mt-3 flex justify-center gap-2 sm:mt-4">
         {images.map((src, i) => (
           <button
             key={src}
@@ -111,8 +108,8 @@ export default function TeamPhoto({ images }: Props) {
             aria-current={index === i}
             className={`h-2.5 w-2.5 cursor-pointer rounded-full transition-colors ${
               index === i
-                ? "bg-slate-800"
-                : "bg-slate-300"
+                ? "bg-teal-400"
+                : "bg-white/40"
             }`}
           />
         ))}

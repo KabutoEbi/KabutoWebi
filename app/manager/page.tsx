@@ -35,12 +35,12 @@ function InfoTable({ rows }: { rows: string[][] }) {
         {rows.map(([label, value]) => (
           <tr key={label}>
             <th
-              className="border-b border-slate-200 py-3 pr-4 text-left font-semibold"
+              className="border-b border-teal-100 py-3 pr-3 text-left text-sm font-semibold sm:pr-4 sm:text-base"
               scope="row"
             >
               {label}
             </th>
-            <td className="border-b border-slate-200 py-3 text-right text-slate-600">
+            <td className="border-b border-teal-100 py-3 pl-2 text-right text-sm text-slate-600 sm:text-base">
               {value}
             </td>
           </tr>
@@ -52,11 +52,11 @@ function InfoTable({ rows }: { rows: string[][] }) {
 
 export default function ManagerPage() {
   const cardClass =
-    "rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8";
+    "border-t-4 border-teal-500 bg-white p-5 text-center ring-1 ring-slate-200 sm:p-8";
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14">
-      <h1 className="text-center text-3xl font-black tracking-tight">監督</h1>
+    <main className="mx-auto max-w-3xl px-4 py-9 sm:px-8 sm:py-14">
+      <h1 className="mx-auto w-fit border-b-4 border-teal-500 px-3 pb-2 text-center text-3xl font-black tracking-tight">監督</h1>
 
       <div className="mt-8 grid gap-5">
         <section className={cardClass}>
@@ -66,7 +66,7 @@ export default function ManagerPage() {
             </div>
             <Image
               alt="KabutoEbiのアイコン"
-              className="h-auto w-48 rounded-full"
+              className="h-auto w-40 rounded-full sm:w-48"
               priority
               src={iconImage}
             />
@@ -84,7 +84,7 @@ export default function ManagerPage() {
 
         <section className={`${cardClass} relative`}>
           <CopyEmailButton />
-          <h2 className="mb-4 text-xl font-extrabold">メールアドレス</h2>
+          <h2 className="mb-4 px-10 text-xl font-extrabold">メールアドレス</h2>
           <p className="[overflow-wrap:anywhere] text-slate-600">
             kabutoebi1729@gmail.com
           </p>

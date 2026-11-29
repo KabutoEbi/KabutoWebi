@@ -2,7 +2,7 @@ import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 import newsData from "../data/news.json";
-import MatchResults from "./_components/MatchResults"
+import MatchResults from "./_components/MatchResults";
 import TeamPhoto from "./_components/TeamPhoto";
 
 const pageLinks = [
@@ -46,10 +46,10 @@ export default function Home() {
     <main>
       <TeamPhoto images={images} />
 
-      <div className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-6xl space-y-12 px-4 py-9 sm:space-y-16 sm:px-8 sm:py-14">
         <section aria-labelledby="results-title">
-          <div className="border-b border-slate-200 pb-3">
-            <h1 className="text-2xl font-black tracking-tight" id="results-title">
+          <div className="border-b-2 border-teal-500 pb-3">
+            <h1 className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight" id="results-title">
               試合情報
             </h1>
           </div>
@@ -57,12 +57,12 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="news-title">
-          <div className="border-b border-slate-200 pb-3">
-            <h2 className="text-2xl font-black tracking-tight" id="news-title">
+          <div className="border-b-2 border-teal-500 pb-3">
+            <h2 className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight" id="news-title">
               お知らせ
             </h2>
           </div>
-          <ul className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
+          <ul className="mt-4 divide-y divide-teal-100 overflow-hidden rounded-xl border border-teal-200 bg-white px-4 sm:px-5">
             {newsData.news.slice(0, 10).map((item) => (
               <li
                 className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:items-baseline sm:gap-6"
@@ -78,15 +78,15 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="pages-title">
-          <div className="border-b border-slate-200 pb-3">
-            <h2 className="text-2xl font-black tracking-tight" id="pages-title">
+          <div className="border-b-2 border-teal-500 pb-3">
+            <h2 className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight" id="pages-title">
               各ページ
             </h2>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {pageLinks.map((page) => (
               <Link
-                className="flex min-h-32 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 text-inherit no-underline transition hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club"
+                className="flex min-h-28 flex-col gap-2 border-t-4 border-teal-500 bg-white p-5 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club sm:min-h-32 sm:gap-3 sm:p-6"
                 href={page.href}
                 key={page.href}
               >

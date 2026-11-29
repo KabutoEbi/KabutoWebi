@@ -31,12 +31,12 @@ const positionBottom: Record<string, number> = {
 
 function WorkCard({ work }: { work: Work }) {
   const linkClass =
-    "inline-block rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-semibold text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club";
+    "inline-block rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club";
 
   return (
-    <details className="group rounded-xl border border-slate-200 bg-white p-5 open:border-slate-300">
+    <details className="group border-l-4 border-teal-500 bg-white p-4 ring-1 ring-slate-200 sm:p-5">
       <summary className="cursor-pointer text-lg font-bold marker:text-club">
-        <span className="ml-1 inline-flex w-[calc(100%-2rem)] flex-wrap items-center gap-3 align-middle">
+        <span className="ml-1 inline-flex w-[calc(100%-2rem)] flex-wrap items-center gap-2 align-middle sm:gap-3">
           <span>{work.title}</span>
           <ul
             className="m-0 hidden list-none flex-wrap gap-2 p-0 text-sm font-normal group-open:flex"
@@ -44,7 +44,7 @@ function WorkCard({ work }: { work: Work }) {
           >
             {work.technologies.map((technology) => (
               <li
-                className="rounded-md bg-slate-100 px-2.5 py-1 text-slate-600"
+                className="rounded-md bg-teal-50 px-2.5 py-1 text-teal-800"
                 key={technology}
               >
                 {technology}
@@ -52,13 +52,13 @@ function WorkCard({ work }: { work: Work }) {
             ))}
           </ul>
           {work.isInDevelopment && (
-            <span className="ml-auto hidden shrink-0 rounded-full border border-slate-300 px-2.5 py-1 text-sm font-semibold text-slate-600 group-open:inline-block">
+            <span className="ml-auto hidden shrink-0 rounded-full border border-red-300 bg-red-50 px-2.5 py-1 text-sm font-semibold text-red-700 group-open:inline-block">
               開発中
             </span>
           )}
         </span>
       </summary>
-      <div className="mt-4 border-t border-slate-100 pt-4">
+      <div className="mt-4 border-t border-teal-100 pt-4">
         <p className="leading-7 text-slate-600">{work.description}</p>
         {work.urls.length > 0 && (
           <ul
@@ -110,8 +110,8 @@ export default function PlayersPage() {
   const teams = [...standardTeams, ...extraTeams];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
-      <h1 className="text-3xl font-black tracking-tight">選手一覧</h1>
+    <main className="mx-auto max-w-6xl px-4 py-9 sm:px-8 sm:py-14">
+      <h1 className="border-l-4 border-teal-500 pl-3 text-3xl font-black tracking-tight">選手一覧</h1>
       <section className="mt-8" aria-labelledby="court-title">
         <div className="half-court relative mx-auto aspect-video w-full max-w-3xl overflow-hidden border-2 border-white shadow-[0_0_0_1px_#1b5f35]">
           <span className="center-circle" aria-hidden="true" />
@@ -134,13 +134,13 @@ export default function PlayersPage() {
 
               return (
                 <li
-                  className="absolute z-10 flex w-max max-w-36 translate-x-[-50%] translate-y-[50%] flex-col items-center"
+                  className="absolute z-10 flex w-max max-w-20 translate-x-[-50%] translate-y-[50%] flex-col items-center sm:max-w-36"
                   key={`${work.position}-${work.title}-${workIndex}`}
                   style={{ left: `${left}%`, bottom: `${bottom}%` }}
                 >
                   <span className="relative block">
                     <span
-                      className="block size-7 rounded-full border-2 border-slate-800 bg-white shadow-md"
+                      className="block size-5 rounded-full border-2 border-teal-950 bg-white sm:size-7"
                       aria-hidden="true"
                     />
                     {work.isInDevelopment && (
@@ -153,7 +153,7 @@ export default function PlayersPage() {
                       </>
                     )}
                   </span>
-                  <span className="mt-1 block max-w-36 overflow-hidden text-ellipsis whitespace-nowrap text-sm font-bold text-white [text-shadow:0_1px_2px_rgb(0_0_0/70%)]">
+                  <span className="mt-1 block max-w-20 overflow-hidden text-ellipsis whitespace-nowrap text-[0.65rem] font-bold text-white [text-shadow:0_1px_2px_rgb(0_0_0/70%)] sm:max-w-36 sm:text-sm">
                     {work.title}
                   </span>
                 </li>
@@ -169,7 +169,7 @@ export default function PlayersPage() {
 
             return (
               <section key={team}>
-                <h3 className="border-b border-slate-200 pb-3 text-xl font-extrabold">
+                <h3 className="border-b-2 border-teal-500 pb-3 text-xl font-extrabold">
                   {teamLabels[team] ?? team}
                 </h3>
                 <div className="mt-5 grid gap-6">
@@ -180,7 +180,7 @@ export default function PlayersPage() {
 
                     return (
                       <section
-                        className="rounded-2xl bg-slate-100/70 p-4 sm:p-5"
+                        className="bg-teal-50/70 p-3 ring-1 ring-teal-100 sm:p-5"
                         key={`${team}-${position}`}
                       >
                         <h4 className="font-black text-club">{position}</h4>

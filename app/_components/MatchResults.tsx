@@ -74,7 +74,7 @@ export default function MatchResults() {
 
   return (
     <ul
-      className="result-slider mt-5 flex snap-x snap-mandatory list-none gap-4 overflow-x-auto pb-4"
+      className="result-slider mt-5 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto pb-4 sm:gap-4"
       aria-label="架空の試合情報"
       ref={sliderRef}
     >
@@ -86,12 +86,12 @@ export default function MatchResults() {
 
         return (
           <li
-            className="w-[min(24rem,calc(100vw-4rem))] shrink-0 snap-center overflow-hidden rounded-2xl border border-slate-200 bg-white max-sm:w-[calc(100vw-3rem)]"
+            className="w-[min(23rem,calc(100vw-4rem))] shrink-0 snap-center overflow-hidden border border-teal-200 bg-white max-sm:w-[calc(100vw-1.5rem)]"
             key={`${result.dayOffset}-${result.opponent}`}
           >
             <article>
-              <header className="grid grid-cols-[6.5rem_1fr] border-b border-slate-200 bg-teal-500">
-                <div className="flex flex-col items-center justify-center border-r border-slate-200 p-4 text-center">
+              <header className="grid grid-cols-[5.5rem_1fr] border-b border-teal-700 bg-teal-500 text-teal-950 sm:grid-cols-[6.5rem_1fr]">
+                <div className="flex flex-col items-center justify-center border-r border-teal-700 p-3 text-center sm:p-4">
                   <time
                     className="text-[1.75rem] leading-none font-black tracking-tight"
                     dateTime={displayedDate.dateTime}
@@ -102,7 +102,7 @@ export default function MatchResults() {
                     {displayedDate.day}
                   </span>
                 </div>
-                <div className="flex flex-col justify-center gap-1 px-5 py-4">
+                <div className="flex min-w-0 flex-col justify-center gap-1 px-4 py-3 sm:px-5 sm:py-4">
                   <strong className="text-base font-extrabold">
                     {result.competition}
                   </strong>
@@ -110,10 +110,10 @@ export default function MatchResults() {
                 </div>
               </header>
 
-              <div className="grid min-h-44 grid-cols-[minmax(0,1fr)_minmax(6rem,7rem)_minmax(0,1fr)] items-center gap-2 px-3 py-5 sm:gap-4 sm:px-4">
+              <div className="grid min-h-44 grid-cols-[minmax(0,1fr)_minmax(5.25rem,6.5rem)_minmax(0,1fr)] items-center gap-1 px-2 py-5 sm:gap-3 sm:px-4">
                 <div className="flex min-w-0 flex-col items-center gap-3 text-center">
                   <span
-                    className="flex size-12 items-center justify-center rounded-full border-2 border-slate-200 bg-slate-50 text-sm font-black sm:size-14"
+                    className="flex size-11 items-center justify-center rounded-full border-2 border-teal-500 bg-teal-50 text-sm font-black text-teal-950 sm:size-14"
                     aria-hidden="true"
                   >
                     KE
@@ -145,7 +145,7 @@ export default function MatchResults() {
 
                 <div className="flex min-w-0 flex-col items-center gap-3 text-center">
                   <span
-                    className="flex size-12 items-center justify-center rounded-full border-2 border-slate-200 bg-slate-50 text-sm font-black sm:size-14"
+                    className="flex size-11 items-center justify-center rounded-full border-2 border-teal-500 bg-teal-50 text-sm font-black text-teal-950 sm:size-14"
                     aria-hidden="true"
                   >
                     {result.opponentCode}
