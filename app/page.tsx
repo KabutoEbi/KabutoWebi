@@ -1,40 +1,19 @@
-import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
+import Link from "next/link";
 import newsData from "../data/news.json";
 import MatchResults from "./_components/MatchResults";
 import TeamPhoto from "./_components/TeamPhoto";
 
 const pageLinks = [
-  {
-    href: "/uniforms",
-    title: "ユニフォーム",
-    description: "FC. KabutoEbiのユニフォームを紹介します．",
-  },
-  {
-    href: "/players",
-    title: "選手一覧",
-    description: "FC. KabutoEbiの選手を紹介します．",
-  },
-  {
-    href: "/academy",
-    title: "下部組織",
-    description: "FC. KabutoEbiの下部組織を紹介します．",
-  },
-  {
-    href: "/manager",
-    title: "監督",
-    description: "KabutoEbiのプロフィールを紹介します．",
-  },
+  { href: "/uniforms", title: "ユニフォーム", description: "FC. KabutoEbiのユニフォームを紹介します．" },
+  { href: "/players", title: "選手一覧", description: "FC. KabutoEbiの選手を紹介します．" },
+  { href: "/academy", title: "下部組織", description: "FC. KabutoEbiの下部組織を紹介します．" },
+  { href: "/manager", title: "監督", description: "KabutoEbiのプロフィールを紹介します．" },
 ];
 
 export default function Home() {
-  const directory = path.join(
-    process.cwd(),
-    "public",
-    "images",
-    "team_photo"
-  );
+  const directory = path.join(process.cwd(), "public", "images", "team_photo");
 
   const images = fs
     .readdirSync(directory)
@@ -49,7 +28,10 @@ export default function Home() {
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-9 sm:space-y-16 sm:px-8 sm:py-14">
         <section aria-labelledby="results-title">
           <div className="border-b-2 border-teal-500 pb-3">
-            <h1 className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight" id="results-title">
+            <h1
+              className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight"
+              id="results-title"
+            >
               試合情報
             </h1>
           </div>
@@ -58,7 +40,10 @@ export default function Home() {
 
         <section aria-labelledby="news-title">
           <div className="border-b-2 border-teal-500 pb-3">
-            <h2 className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight" id="news-title">
+            <h2
+              className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight"
+              id="news-title"
+            >
               お知らせ
             </h2>
           </div>
@@ -79,7 +64,10 @@ export default function Home() {
 
         <section aria-labelledby="pages-title">
           <div className="border-b-2 border-teal-500 pb-3">
-            <h2 className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight" id="pages-title">
+            <h2
+              className="border-l-4 border-teal-500 pl-3 text-2xl font-black tracking-tight"
+              id="pages-title"
+            >
               各ページ
             </h2>
           </div>

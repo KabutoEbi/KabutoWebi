@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
-const menuItems = [
-  ["/uniforms", "ユニフォーム"],
-  ["/players", "選手一覧"],
-  ["/academy", "下部組織"],
-  ["/manager", "監督"],
-];
+import { navigationItems } from "./navigation";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,7 +42,7 @@ export default function MobileMenu() {
           className="mt-4 grid gap-1"
           id="mobile-menu"
         >
-          {menuItems.map(([href, label]) => (
+          {navigationItems.map(([href, label]) => (
             <Link
               className="px-3 py-2.5 text-center text-base font-bold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
               href={href}

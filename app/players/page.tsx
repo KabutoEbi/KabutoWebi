@@ -1,6 +1,12 @@
 import Link from "next/link";
 import worksData from "../../data/works.json";
 
+type WorkUrl = {
+  label: string;
+  url: string;
+  isExternal: boolean;
+};
+
 type Work = {
   title: string;
   position: string;
@@ -10,24 +16,10 @@ type Work = {
   urls: WorkUrl[];
 };
 
-type WorkUrl = {
-  label: string;
-  url: string;
-  isExternal: boolean;
-};
-
 const standardPositions = ["GK", "DF", "MF", "FW"];
 const standardTeams = ["main", "sub"];
-const teamLabels: Record<string, string> = {
-  main: "メイン",
-  sub: "サブ",
-};
-const positionBottom: Record<string, number> = {
-  GK: 10,
-  DF: 32,
-  MF: 54,
-  FW: 76,
-};
+const teamLabels: Record<string, string> = { main: "メイン", sub: "サブ" };
+const positionBottom: Record<string, number> = { GK: 10, DF: 32, MF: 54, FW: 76 };
 
 function WorkCard({ work }: { work: Work }) {
   const linkClass =
@@ -102,17 +94,18 @@ export default function PlayersPage() {
     ),
   ];
   const positions = [...standardPositions, ...extraPositions];
-  const extraTeams = [
-    ...Object.keys(worksByTeam).filter(
-      (team) => !standardTeams.includes(team),
-    ),
-  ];
+  const extraTeams = Object.keys(worksByTeam).filter((team) => !standardTeams.includes(team));
   const teams = [...standardTeams, ...extraTeams];
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-9 sm:px-8 sm:py-14">
-      <h1 className="border-l-4 border-teal-500 pl-3 text-3xl font-black tracking-tight">選手一覧</h1>
+      <h1 className="border-l-4 border-teal-500 pl-3 text-3xl font-black tracking-tight">
+        選手一覧
+      </h1>
       <section className="mt-8" aria-labelledby="court-title">
+        <h2 className="sr-only" id="court-title">
+          メイン選手の配置
+        </h2>
         <div className="half-court relative mx-auto aspect-video w-full max-w-3xl overflow-hidden border-2 border-white shadow-[0_0_0_1px_#1b5f35]">
           <span className="center-circle" aria-hidden="true" />
           <span className="penalty-area" aria-hidden="true" />
@@ -163,6 +156,9 @@ export default function PlayersPage() {
         </div>
       </section>
       <section className="mt-12" aria-labelledby="player-list-title">
+        <h2 className="sr-only" id="player-list-title">
+          チーム別選手一覧
+        </h2>
         <div className="mt-5 grid gap-10">
           {teams.map((team) => {
             const teamWorks = worksByTeam[team] ?? [];

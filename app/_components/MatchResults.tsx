@@ -3,58 +3,31 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import resultsData from "../../data/results.json";
 
-const millisecondsPerDay = 24 * 60 * 60 * 1000;
 const dayNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const initialCenteredIndex = 2;
 
-function parseDate(dateText: string) {
-  const [year, month, day] = dateText.split("-").map(Number);
+function getDisplayedDate(currentDate: Date, dayOffset: number) {
+  const shiftedDate = new Date(currentDate);
+  shiftedDate.setHours(0, 0, 0, 0);
+  shiftedDate.setDate(shiftedDate.getDate() + dayOffset);
 
-  return { day, month, year };
-}
-
-function getDaysFromReference(currentDate: Date) {
-  const referenceDate = parseDate(resultsData.referenceDate);
-  const referenceTime = Date.UTC(
-    referenceDate.year,
-    referenceDate.month - 1,
-    referenceDate.day,
-  );
-  const currentTime = Date.UTC(
-    currentDate.getFullYear(),
-    currentDate.getMonth(),
-    currentDate.getDate(),
-  );
-
-  return Math.round((currentTime - referenceTime) / millisecondsPerDay);
-}
-
-function shiftDate(dateText: string, days: number) {
-  const originalDate = parseDate(dateText);
-  const shiftedDate = new Date(
-    Date.UTC(
-      originalDate.year,
-      originalDate.month - 1,
-      originalDate.day + days,
-    ),
-  );
-  const year = shiftedDate.getUTCFullYear();
-  const month = String(shiftedDate.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(shiftedDate.getUTCDate()).padStart(2, "0");
+  const year = shiftedDate.getFullYear();
+  const month = String(shiftedDate.getMonth() + 1).padStart(2, "0");
+  const day = String(shiftedDate.getDate()).padStart(2, "0");
 
   return {
     date: `${month}/${day}`,
     dateTime: `${year}-${month}-${day}`,
-    day: dayNames[shiftedDate.getUTCDay()],
+    day: dayNames[shiftedDate.getDay()],
   };
 }
 
 export default function MatchResults() {
   const sliderRef = useRef<HTMLUListElement>(null);
-  const [daysFromReference, setDaysFromReference] = useState(0);
+  const [currentDate, setCurrentDate] = useState<Date | null>(null);
 
   useLayoutEffect(() => {
-    setDaysFromReference(getDaysFromReference(new Date()));
+    setCurrentDate(new Date());
 
     const slider = sliderRef.current;
 
@@ -79,10 +52,9 @@ export default function MatchResults() {
       ref={sliderRef}
     >
       {resultsData.results.map((result) => {
-        const displayedDate = shiftDate(
-          resultsData.referenceDate,
-          daysFromReference + result.dayOffset,
-        );
+        const displayedDate = currentDate
+          ? getDisplayedDate(currentDate, result.dayOffset)
+          : null;
 
         return (
           <li
@@ -94,12 +66,12 @@ export default function MatchResults() {
                 <div className="flex flex-col items-center justify-center border-r border-teal-700 p-3 text-center sm:p-4">
                   <time
                     className="text-[1.75rem] leading-none font-black tracking-tight"
-                    dateTime={displayedDate.dateTime}
+                    dateTime={displayedDate?.dateTime}
                   >
-                    {displayedDate.date}
+                    {displayedDate?.date ?? "--/--"}
                   </time>
                   <span className="mt-1 text-sm font-bold text-black">
-                    {displayedDate.day}
+                    {displayedDate?.day ?? "---"}
                   </span>
                 </div>
                 <div className="flex min-w-0 flex-col justify-center gap-1 px-4 py-3 sm:px-5 sm:py-4">

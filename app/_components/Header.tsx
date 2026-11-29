@@ -1,6 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import MobileMenu from "./MobileMenu";
+import { navigationItems } from "./navigation";
 
 export default function Header() {
   return (
@@ -11,33 +12,28 @@ export default function Header() {
           href="/"
         >
           <Image
-            src="/images/emblem.png"
             alt="FC. KabutoEbiのエンブレム"
-            width={48}
-            height={48}
             className="size-9 object-contain sm:size-14"
+            height={48}
+            src="/images/emblem.png"
+            width={48}
           />
           <span>FC. KabutoEbi</span>
         </Link>
 
         <nav
-          className="mt-4 hidden sm:mx-auto sm:flex sm:w-fit sm:gap-2"
           aria-label="メインメニュー"
+          className="mt-4 hidden sm:mx-auto sm:flex sm:w-fit sm:gap-2"
         >
-        {[
-          ["/uniforms", "ユニフォーム"],
-          ["/players", "選手一覧"],
-          ["/academy", "下部組織"],
-          ["/manager", "監督"],
-        ].map(([href, label]) => (
-          <Link
-            className="px-3 py-2.5 text-center text-sm font-bold whitespace-nowrap text-white no-underline focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-base"
-            href={href}
-            key={href}
-          >
-            {label}
-          </Link>
-        ))}
+          {navigationItems.map(([href, label]) => (
+            <Link
+              className="px-3 py-2.5 text-center text-sm font-bold whitespace-nowrap text-white no-underline focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-base"
+              href={href}
+              key={href}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
         <MobileMenu />
       </div>

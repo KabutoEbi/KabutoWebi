@@ -2,8 +2,11 @@ import Image from "next/image";
 import iconImage from "../../public/images/icon.png";
 import roadbikeImage from "../../public/images/roadbike.png";
 import CopyEmailButton from "./CopyEmailButton";
+import PrefectureTravelList from "./PrefectureTravelList";
 
-const techStack = [
+type InfoRow = readonly [label: string, value: string];
+
+const techStack: InfoRow[] = [
   ["C++", "そこそこ"],
   ["Unity", "ある程度"],
   ["React", "ある程度"],
@@ -13,7 +16,7 @@ const techStack = [
   ["Japanese", "ぎりぎり"],
 ];
 
-const bikeSpecs = [
+const bikeSpecs: InfoRow[] = [
   ["メーカー", "LOUIS GARNEAU"],
   ["モデル", "AXIS"],
   ["年式", "2016年"],
@@ -22,13 +25,16 @@ const bikeSpecs = [
   ["タイヤサイズ", "700×25c"],
 ];
 
-const ridingData = [
+const ridingData: InfoRow[] = [
   ["総走行距離", "約610km"],
   ["最長距離", "110km"],
   ["平均速度", "28km/h"],
 ];
 
-function InfoTable({ rows }: { rows: string[][] }) {
+const visitedPrefectures = ["北海道", "神奈川", "東京", "石川", "滋賀", "兵庫", "京都", "大阪", "奈良"];
+const cardClass = "border-t-4 border-teal-500 bg-white p-5 text-center ring-1 ring-slate-200 sm:p-8";
+
+function InfoTable({ rows }: { rows: InfoRow[] }) {
   return (
     <table className="mx-auto w-full max-w-2xl border-collapse">
       <tbody>
@@ -51,12 +57,11 @@ function InfoTable({ rows }: { rows: string[][] }) {
 }
 
 export default function ManagerPage() {
-  const cardClass =
-    "border-t-4 border-teal-500 bg-white p-5 text-center ring-1 ring-slate-200 sm:p-8";
-
   return (
     <main className="mx-auto max-w-3xl px-4 py-9 sm:px-8 sm:py-14">
-      <h1 className="mx-auto w-fit border-b-4 border-teal-500 px-3 pb-2 text-center text-3xl font-black tracking-tight">監督</h1>
+      <h1 className="mx-auto w-fit border-b-4 border-teal-500 px-3 pb-2 text-center text-3xl font-black tracking-tight">
+        監督
+      </h1>
 
       <div className="mt-8 grid gap-5">
         <section className={cardClass}>
@@ -74,11 +79,9 @@ export default function ManagerPage() {
           <div className="mt-6 space-y-2 leading-7 text-slate-600">
             <p>高専4年生</p>
             <p>電気情報工学科（電気分野は苦手）</p>
-            <p>趣味: ロードバイク / 一人旅</p>
+            <p>趣味: サッカー / ロードバイク / 一人旅</p>
             <p>主にFlutterでアプリ開発をしています</p>
-            <p>
-              時々，電子工作・ゲーム制作・競プロ・Web開発をします
-            </p>
+            <p>時々，電子工作・ゲーム制作・競プロ・Web開発をします</p>
           </div>
         </section>
 
@@ -118,9 +121,7 @@ export default function ManagerPage() {
         <section className={cardClass}>
           <h2 className="mb-5 text-xl font-extrabold">一人旅</h2>
           <p className="font-semibold">これまでに訪れた都道府県</p>
-          <p className="mt-3 leading-8 text-slate-600">
-            北海道 / 神奈川 / 東京 / 石川 / 滋賀 / 兵庫 / 京都 / 大阪 / 奈良
-          </p>
+          <PrefectureTravelList visited={visitedPrefectures} />
         </section>
       </div>
     </main>

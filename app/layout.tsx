@@ -1,8 +1,8 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Header from "./_components/Header";
 import Footer from "./_components/Footer";
-import { Analytics } from "@vercel/analytics/next";
+import Header from "./_components/Header";
 import "./globals.css";
 
 const title = "KabutoWebi";
@@ -15,9 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
 
-  icons: {
-    icon: "/images/favicon.ico",
-  },
+  icons: { icon: "/images/favicon.ico" },
 
   openGraph: {
     title,
@@ -25,14 +23,7 @@ export const metadata: Metadata = {
     siteName: title,
     locale: "ja_JP",
     type: "website",
-    images: [
-      {
-        url: ogpImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    ],
+    images: [{ url: ogpImage, width: 1200, height: 630, alt: title }],
   },
 
   twitter: {
