@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   return (
     <header className="border-b-4 border-teal-950 bg-teal-500 text-white">
-      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-5">
+      <div className="relative mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-5">
         <Link
-          className="mx-auto flex w-fit items-center gap-3 text-2xl font-black tracking-tight text-white no-underline sm:text-4xl"
+          className="mx-auto flex w-fit items-center gap-2 text-xl font-black tracking-tight text-white no-underline sm:gap-3 sm:text-4xl"
           href="/"
         >
           <Image
@@ -14,13 +15,13 @@ export default function Header() {
             alt="FC. KabutoEbiのエンブレム"
             width={48}
             height={48}
-            className="size-11 object-contain sm:size-14"
+            className="size-9 object-contain sm:size-14"
           />
           <span>FC. KabutoEbi</span>
         </Link>
 
         <nav
-          className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 sm:mx-auto sm:flex sm:w-fit sm:gap-2"
+          className="mt-4 hidden sm:mx-auto sm:flex sm:w-fit sm:gap-2"
           aria-label="メインメニュー"
         >
         {[
@@ -38,6 +39,7 @@ export default function Header() {
           </Link>
         ))}
         </nav>
+        <MobileMenu />
       </div>
     </header>
   );
