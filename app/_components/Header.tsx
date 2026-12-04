@@ -25,7 +25,7 @@ export default function Header() {
           aria-label="メインメニュー"
           className="mt-4 hidden sm:mx-auto sm:flex sm:w-fit sm:gap-2"
         >
-          {navigationItems.map(([href, label]) => (
+          {navigationItems.map(({ href, label }) => (
             <Link
               className="px-3 py-2.5 text-center text-sm font-bold whitespace-nowrap text-white no-underline focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-base"
               href={href}

@@ -6,6 +6,22 @@ import resultsData from "../../data/results.json";
 const dayNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const initialCenteredIndex = 2;
 
+function TeamIdentity({ code, name }: { code: string; name: string }) {
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-3 text-center">
+      <span
+        aria-hidden="true"
+        className="flex size-11 items-center justify-center rounded-full border-2 border-teal-500 bg-teal-50 text-sm font-black text-teal-950 sm:size-14"
+      >
+        {code}
+      </span>
+      <strong className="[overflow-wrap:anywhere] text-sm leading-5 font-bold">
+        {name}
+      </strong>
+    </div>
+  );
+}
+
 function getDisplayedDate(currentDate: Date, dayOffset: number) {
   const shiftedDate = new Date(currentDate);
   shiftedDate.setHours(0, 0, 0, 0);
@@ -32,8 +48,12 @@ export default function MatchResults() {
     const slider = sliderRef.current;
 
     if (slider) {
-      const initialCenteredCard = slider.children.item(
+      const centeredIndex = Math.min(
         initialCenteredIndex,
+        slider.children.length - 1,
+      );
+      const initialCenteredCard = slider.children.item(
+        centeredIndex,
       ) as HTMLElement | null;
 
       if (initialCenteredCard) {
@@ -83,17 +103,7 @@ export default function MatchResults() {
               </header>
 
               <div className="grid min-h-44 grid-cols-[minmax(0,1fr)_minmax(5.25rem,6.5rem)_minmax(0,1fr)] items-center gap-1 px-2 py-5 sm:gap-3 sm:px-4">
-                <div className="flex min-w-0 flex-col items-center gap-3 text-center">
-                  <span
-                    className="flex size-11 items-center justify-center rounded-full border-2 border-teal-500 bg-teal-50 text-sm font-black text-teal-950 sm:size-14"
-                    aria-hidden="true"
-                  >
-                    KE
-                  </span>
-                  <strong className="[overflow-wrap:anywhere] text-sm leading-5 font-bold">
-                    FC. KabutoEbi
-                  </strong>
-                </div>
+                <TeamIdentity code="KE" name="FC. KabutoEbi" />
 
                 <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
                   <strong className="whitespace-nowrap text-3xl leading-none font-black sm:text-4xl">
@@ -115,17 +125,10 @@ export default function MatchResults() {
                   )}
                 </div>
 
-                <div className="flex min-w-0 flex-col items-center gap-3 text-center">
-                  <span
-                    className="flex size-11 items-center justify-center rounded-full border-2 border-teal-500 bg-teal-50 text-sm font-black text-teal-950 sm:size-14"
-                    aria-hidden="true"
-                  >
-                    {result.opponentCode}
-                  </span>
-                  <strong className="[overflow-wrap:anywhere] text-sm leading-5 font-bold">
-                    {result.opponent}
-                  </strong>
-                </div>
+                <TeamIdentity
+                  code={result.opponentCode}
+                  name={result.opponent}
+                />
               </div>
             </article>
           </li>

@@ -1,0 +1,8 @@
+{
+  "links": [
+    { "name": "GitHub", "url": "https://github.com/KabutoEbi", "icon": "/images/icon/GitHub-icon.png" },
+    { "name": "Qiita", "url": "https://qiita.com/KabutoEbi", "icon": "/images/icon/qiita-icon.png" },
+    { "name": "X", "url": "https://x.com/KabutoEbi_mp3", "icon": "/images/icon/x-icon.png" },
+    { "name": "SUZURI", "url": "https://suzuri.jp/KabutoEbi", "icon": "/images/icon/surisurikun-icon.png" }
+  ]
+}

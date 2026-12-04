@@ -1,21 +1,14 @@
 import Image from "next/image";
-
-const links = [
-  { name: "GitHub", url: "https://github.com/KabutoEbi", icon: "/images/icon/GitHub-icon.png" },
-  { name: "Qiita", url: "https://qiita.com/KabutoEbi", icon: "/images/icon/qiita-icon.png" },
-  { name: "X", url: "https://x.com/KabutoEbi_mp3", icon: "/images/icon/x-icon.png" },
-  { name: "SUZURI", url: "https://suzuri.jp/KabutoEbi", icon: "/images/icon/surisurikun-icon.png" },
-];
+import academyData from "../../data/academy.json";
+import PageTitle from "../_components/PageTitle";
 
 export default function AcademyPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-9 sm:px-8 sm:py-14">
-      <h1 className="border-l-4 border-teal-500 pl-3 text-3xl font-black tracking-tight">
-        下部組織
-      </h1>
+      <PageTitle>下部組織</PageTitle>
 
       <ul className="mt-8 grid list-none gap-4 p-0">
-        {links.map((link) => (
+        {academyData.links.map((link) => (
           <li key={link.name}>
             <a
               className="flex min-h-24 items-center gap-4 border-l-4 border-teal-500 bg-white p-4 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:min-h-28 sm:gap-6 sm:p-6"

@@ -1,25 +1,29 @@
-import fs from "node:fs";
+import { readdir } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import newsData from "../data/news.json";
 import MatchResults from "./_components/MatchResults";
 import TeamPhoto from "./_components/TeamPhoto";
+import { navigationItems } from "./_components/navigation";
 
-const pageLinks = [
-  { href: "/uniforms", title: "ユニフォーム", description: "FC. KabutoEbiのユニフォームを紹介します．" },
-  { href: "/players", title: "選手一覧", description: "FC. KabutoEbiの選手を紹介します．" },
-  { href: "/academy", title: "下部組織", description: "FC. KabutoEbiの下部組織を紹介します．" },
-  { href: "/manager", title: "監督", description: "KabutoEbiのプロフィールを紹介します．" },
-];
+const teamPhotoDirectory = path.join(
+  process.cwd(),
+  "public",
+  "images",
+  "team_photo",
+);
 
-export default function Home() {
-  const directory = path.join(process.cwd(), "public", "images", "team_photo");
+async function getTeamPhotoPaths() {
+  const files = await readdir(teamPhotoDirectory);
 
-  const images = fs
-    .readdirSync(directory)
+  return files
     .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
     .sort()
     .map((file) => `/images/team_photo/${file}`);
+}
+
+export default async function Home() {
+  const images = await getTeamPhotoPaths();
 
   return (
     <main>
@@ -72,15 +76,15 @@ export default function Home() {
             </h2>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {pageLinks.map((page) => (
+            {navigationItems.map((item) => (
               <Link
                 className="flex min-h-28 flex-col gap-2 border-t-4 border-teal-500 bg-white p-5 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:min-h-32 sm:gap-3 sm:p-6"
-                href={page.href}
-                key={page.href}
+                href={item.href}
+                key={item.href}
               >
-                <strong className="text-xl font-extrabold">{page.title}</strong>
+                <strong className="text-xl font-extrabold">{item.label}</strong>
                 <span className="leading-7 text-slate-600">
-                  {page.description}
+                  {item.description}
                 </span>
               </Link>
             ))}

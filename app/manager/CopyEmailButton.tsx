@@ -1,24 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import { emailAddress } from "./constants";
 
-const email = "kabutoebi1729@gmail.com";
+type CopyStatus = "idle" | "copied" | "error";
 
 export default function CopyEmailButton() {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<CopyStatus>("idle");
+  const copied = status === "copied";
 
   async function copyEmail() {
-    await navigator.clipboard.writeText(email);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setStatus("copied");
+      window.setTimeout(() => setStatus("idle"), 2000);
+    } catch {
+      setStatus("error");
+    }
   }
+
+  const label =
+    status === "copied"
+      ? "メールアドレスをコピーしました"
+      : status === "error"
+        ? "メールアドレスをコピーできませんでした"
+        : "メールアドレスをコピー";
+  const title =
+    status === "copied"
+      ? "コピーしました"
+      : status === "error"
+        ? "コピーできませんでした"
+        : "コピー";
 
   return (
     <button
-      aria-label={copied ? "メールアドレスをコピーしました" : "メールアドレスをコピー"}
+      aria-label={label}
       className="absolute top-3 right-3 grid size-10 place-items-center rounded-lg border border-teal-300 bg-teal-50 text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:top-5 sm:right-5"
       onClick={copyEmail}
-      title={copied ? "コピーしました" : "コピー"}
+      title={title}
       type="button"
     >
       {copied ? (

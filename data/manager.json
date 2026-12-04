@@ -1,0 +1,32 @@
+{
+  "profile": [
+    "高専4年生",
+    "電気情報工学科（電気分野は苦手）",
+    "趣味: サッカー / ロードバイク / 一人旅",
+    "主にFlutterでアプリ開発をしています",
+    "時々，電子工作・ゲーム制作・競プロ・Web開発をします"
+  ],
+  "techStack": [
+    { "label": "C++", "value": "そこそこ" },
+    { "label": "Unity", "value": "ある程度" },
+    { "label": "React", "value": "ある程度" },
+    { "label": "Flutter", "value": "ある程度" },
+    { "label": "Git", "value": "基本的な操作" },
+    { "label": "AtCoder", "value": "茶" },
+    { "label": "Japanese", "value": "ぎりぎり" }
+  ],
+  "bikeSpecs": [
+    { "label": "メーカー", "value": "LOUIS GARNEAU" },
+    { "label": "モデル", "value": "AXIS" },
+    { "label": "年式", "value": "2016年" },
+    { "label": "変速段数", "value": "2×8" },
+    { "label": "重量", "value": "約9.4kg" },
+    { "label": "タイヤサイズ", "value": "700×25c" }
+  ],
+  "ridingData": [
+    { "label": "総走行距離", "value": "約610km" },
+    { "label": "最長距離", "value": "110km" },
+    { "label": "平均速度", "value": "28km/h" }
+  ],
+  "visitedPrefectures": ["北海道", "神奈川", "東京", "石川", "滋賀", "兵庫", "京都", "大阪", "奈良"]
+}
