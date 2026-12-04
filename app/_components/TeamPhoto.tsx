@@ -29,10 +29,10 @@ export default function TeamPhoto({ images }: Props) {
 
   return (
     <section className="w-full bg-teal-950 py-3 sm:py-5" aria-label="チーム写真">
-      <div className="relative mx-auto flex w-full max-w-7xl items-center px-0 sm:px-4">
+      <div className="relative w-full [--photo-side-space:0rem] sm:[--photo-side-space:12vw] lg:[--photo-side-space:16vw]">
         <button
           aria-label="前の写真"
-          className="absolute left-2 z-10 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-teal-950/75 text-white disabled:opacity-30 sm:static sm:size-auto sm:w-[12%] sm:bg-transparent lg:w-[16%]"
+          className="absolute left-2 top-1/2 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-teal-950/75 text-white disabled:opacity-30 sm:left-0 sm:w-[var(--photo-side-space)] sm:bg-transparent"
           disabled={images.length <= 1}
           onClick={showPreviousImage}
           type="button"
@@ -48,7 +48,7 @@ export default function TeamPhoto({ images }: Props) {
           </svg>
         </button>
 
-        <div className="min-w-0 flex-1 overflow-hidden border-y-4 border-teal-500 sm:border-4">
+        <div className="mx-auto w-[calc(100%-2*var(--photo-side-space))] overflow-hidden border-y-4 border-teal-500 sm:border-4">
           <div
             className="flex transition-transform duration-1000 ease-in-out"
             style={{ transform: `translateX(-${index * 100}%)` }}
@@ -60,7 +60,7 @@ export default function TeamPhoto({ images }: Props) {
                   className="block h-[clamp(13rem,45vw,32rem)] w-full object-cover"
                   height={0}
                   priority={i === 0}
-                  sizes="(max-width: 1280px) 100vw, 1024px"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 76vw, 68vw"
                   src={src}
                   width={0}
                 />
@@ -71,7 +71,7 @@ export default function TeamPhoto({ images }: Props) {
 
         <button
           aria-label="次の写真"
-          className="absolute right-2 z-10 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-teal-950/75 text-white disabled:opacity-30 sm:static sm:size-auto sm:w-[12%] sm:bg-transparent lg:w-[16%]"
+          className="absolute right-2 top-1/2 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-teal-950/75 text-white disabled:opacity-30 sm:right-0 sm:w-[var(--photo-side-space)] sm:bg-transparent"
           disabled={images.length <= 1}
           onClick={showNextImage}
           type="button"
