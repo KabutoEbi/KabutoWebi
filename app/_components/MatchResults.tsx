@@ -47,7 +47,7 @@ export default function MatchResults() {
 
   return (
     <ul
-      className="result-slider mt-5 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto pb-4 sm:gap-4"
+      className="mt-5 ml-[calc(50%-50vw)] flex w-screen snap-x snap-mandatory list-none gap-3 overflow-x-auto px-[max(2rem,calc((100vw-72rem)/2))] pb-4 [scroll-padding-inline:max(2rem,calc((100vw-72rem)/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:px-3 max-sm:[scroll-padding-inline:0.75rem] sm:gap-4"
       aria-label="架空の試合情報"
       ref={sliderRef}
     >

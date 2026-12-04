@@ -23,11 +23,11 @@ const positionBottom: Record<string, number> = { GK: 10, DF: 32, MF: 54, FW: 76 
 
 function WorkCard({ work }: { work: Work }) {
   const linkClass =
-    "inline-block rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club";
+    "inline-block rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600";
 
   return (
     <details className="group border-l-4 border-teal-500 bg-white p-4 ring-1 ring-slate-200 sm:p-5">
-      <summary className="cursor-pointer text-lg font-bold marker:text-club">
+      <summary className="cursor-pointer text-lg font-bold marker:text-teal-600">
         <span className="ml-1 inline-flex w-[calc(100%-2rem)] flex-wrap items-center gap-2 align-middle sm:gap-3">
           <span>{work.title}</span>
           <ul
@@ -106,14 +106,35 @@ export default function PlayersPage() {
         <h2 className="sr-only" id="court-title">
           メイン選手の配置
         </h2>
-        <div className="half-court relative mx-auto aspect-video w-full max-w-3xl overflow-hidden border-2 border-white shadow-[0_0_0_1px_#1b5f35]">
-          <span className="center-circle" aria-hidden="true" />
-          <span className="penalty-area" aria-hidden="true" />
-          <span className="goal-area" aria-hidden="true" />
-          <span className="penalty-spot" aria-hidden="true" />
-          <span className="penalty-arc" aria-hidden="true" />
-          <span className="corner-arc corner-arc-left" aria-hidden="true" />
-          <span className="corner-arc corner-arc-right" aria-hidden="true" />
+        <div className="relative mx-auto aspect-video w-full max-w-3xl overflow-hidden border-2 border-white bg-[repeating-linear-gradient(90deg,#257a45_0_12.5%,#2c8550_12.5%_25%)] shadow-[0_0_0_1px_#1b5f35]">
+          <span
+            className="absolute top-0 left-1/2 aspect-square w-[22%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute -bottom-0.5 left-1/2 h-[36%] w-[48%] -translate-x-1/2 border-2 border-white"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute -bottom-0.5 left-1/2 h-[16%] w-[22%] -translate-x-1/2 border-2 border-white"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute bottom-1/4 left-1/2 size-2 -translate-x-1/2 rounded-full bg-white"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute bottom-[36%] left-1/2 box-border h-[7%] w-[16%] -translate-x-1/2 rounded-t-full border-2 border-b-0 border-white"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute bottom-[-4%] left-[-2.25%] aspect-square w-[4.5%] rounded-full border-2 border-white"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute right-[-2.25%] bottom-[-4%] aspect-square w-[4.5%] rounded-full border-2 border-white"
+            aria-hidden="true"
+          />
           <ul className="m-0 list-none p-0" aria-label="メイン選手の配置">
             {mainWorks.map((work, workIndex) => {
               const position = work.position.toUpperCase();
@@ -179,7 +200,7 @@ export default function PlayersPage() {
                         className="bg-teal-50/70 p-3 ring-1 ring-teal-100 sm:p-5"
                         key={`${team}-${position}`}
                       >
-                        <h4 className="font-black text-club">{position}</h4>
+                        <h4 className="font-black text-teal-600">{position}</h4>
                         {positionWorks.length === 0 ? (
                           <ul className="mt-3 pl-6 text-slate-500">
                             <li>-</li>

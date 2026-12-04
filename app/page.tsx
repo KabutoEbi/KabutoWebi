@@ -74,7 +74,7 @@ export default function Home() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {pageLinks.map((page) => (
               <Link
-                className="flex min-h-28 flex-col gap-2 border-t-4 border-teal-500 bg-white p-5 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club sm:min-h-32 sm:gap-3 sm:p-6"
+                className="flex min-h-28 flex-col gap-2 border-t-4 border-teal-500 bg-white p-5 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:min-h-32 sm:gap-3 sm:p-6"
                 href={page.href}
                 key={page.href}
               >

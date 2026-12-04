@@ -16,7 +16,7 @@ export default function CopyEmailButton() {
   return (
     <button
       aria-label={copied ? "メールアドレスをコピーしました" : "メールアドレスをコピー"}
-      className="absolute top-3 right-3 grid size-10 place-items-center rounded-lg border border-teal-300 bg-teal-50 text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club sm:top-5 sm:right-5"
+      className="absolute top-3 right-3 grid size-10 place-items-center rounded-lg border border-teal-300 bg-teal-50 text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:top-5 sm:right-5"
       onClick={copyEmail}
       title={copied ? "コピーしました" : "コピー"}
       type="button"
