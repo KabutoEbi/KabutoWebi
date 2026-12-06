@@ -59,12 +59,12 @@
         "urls": [{ "label": "資料", "url": "https://drive.google.com/file/d/1qRbASGgWBVy6I860xdmvNxihezG-eAx7/view", "isExternal": true }]
       },
       {
-        "title": "miniSNS",
+        "title": "Slay the Rust: 錆斬",
         "position": "MF",
-        "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
-        "technologies": ["Flutter", "Firebase"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }]
+        "description": "江戸の街で武士たちが斬り合うゲームです．",
+        "technologies": ["Unity", "C#", "Blender"],
+        "isInDevelopment": true,
+        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/sabizan", "isExternal": true }]
       },
       {
         "title": "賽の河原の石積み",
@@ -93,6 +93,14 @@
       }
     ],
     "sub": [
+      {
+        "title": "miniSNS",
+        "position": "GK",
+        "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
+        "technologies": ["Flutter", "Firebase"],
+        "isInDevelopment": false,
+        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }]
+      },
       {
         "title": "diary-app",
         "position": "GK",
