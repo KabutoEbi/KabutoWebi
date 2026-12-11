@@ -6,7 +6,7 @@ import { navigationItems } from "./navigation";
 
 export default function Header() {
   return (
-    <header className="border-b-4 border-teal-950 bg-teal-500 text-white">
+    <header className="border-b-4 border-white bg-teal-500 text-white">
       <div className="relative mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-5">
         <Link
           className="mx-auto flex w-fit items-center gap-2 text-xl text-white no-underline sm:gap-3 sm:text-4xl"
