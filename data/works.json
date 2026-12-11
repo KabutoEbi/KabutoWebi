@@ -34,13 +34,12 @@
         "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/RideLogApp", "isExternal": true }]
       },
       {
-        "title": "PBDB",
+        "title": "illi",
         "position": "DF",
-        "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
-        "technologies": ["React", "Firebase"],
+        "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
+        "technologies": ["C"],
         "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/PBDB","isExternal": true },
-          { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
+        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/illi","isExternal": true }]
       },
       {
         "title": "Watson",
@@ -116,6 +115,15 @@
         "technologies": ["Arduino"],
         "isInDevelopment": false,
         "urls": [{ "label": "YouTube", "url": "https://youtube.com/shorts/h0v0p4pKwqg?si=ggFtV9GUNWpKf2Uu", "isExternal": true }]
+      },
+      {
+        "title": "PBDB",
+        "position": "DF",
+        "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
+        "technologies": ["React", "Firebase"],
+        "isInDevelopment": false,
+        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/PBDB","isExternal": true },
+          { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
       },
       {
         "title": "遠回しに伝える",
