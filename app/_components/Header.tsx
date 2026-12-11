@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { teamNameFont } from "../fonts";
 import MobileMenu from "./MobileMenu";
 import { navigationItems } from "./navigation";
 
@@ -8,7 +9,7 @@ export default function Header() {
     <header className="border-b-4 border-teal-950 bg-teal-500 text-white">
       <div className="relative mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-5">
         <Link
-          className="mx-auto flex w-fit items-center gap-2 text-xl font-black tracking-tight text-white no-underline sm:gap-3 sm:text-4xl"
+          className="mx-auto flex w-fit items-center gap-2 text-xl text-white no-underline sm:gap-3 sm:text-4xl"
           href="/"
         >
           <Image
@@ -18,7 +19,9 @@ export default function Header() {
             src="/images/emblem.png"
             width={48}
           />
-          <span>FC. KabutoEbi</span>
+          <span className={`${teamNameFont.className} tracking-wide`}>
+            FC. KabutoEbi
+          </span>
         </Link>
 
         <nav

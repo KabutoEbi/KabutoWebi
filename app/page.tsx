@@ -1,33 +1,13 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import Link from "next/link";
 import newsData from "../data/news.json";
 import MatchResults from "./_components/MatchResults";
-import TeamPhoto from "./_components/TeamPhoto";
+import TeamHero from "./_components/TeamHero";
 import { navigationItems } from "./_components/navigation";
 
-const teamPhotoDirectory = path.join(
-  process.cwd(),
-  "public",
-  "images",
-  "team_photo",
-);
-
-async function getTeamPhotoPaths() {
-  const files = await readdir(teamPhotoDirectory);
-
-  return files
-    .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
-    .sort()
-    .map((file) => `/images/team_photo/${file}`);
-}
-
-export default async function Home() {
-  const images = await getTeamPhotoPaths();
-
+export default function Home() {
   return (
     <main>
-      <TeamPhoto images={images} />
+      <TeamHero />
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-9 sm:space-y-16 sm:px-8 sm:py-14">
         <section aria-labelledby="results-title">
