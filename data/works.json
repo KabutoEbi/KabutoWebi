@@ -39,7 +39,7 @@
         "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
         "technologies": ["C"],
         "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/illi","isExternal": true }]
+        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/IllI","isExternal": true }]
       },
       {
         "title": "Watson",
