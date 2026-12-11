@@ -34,7 +34,7 @@
         "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/RideLogApp", "isExternal": true }]
       },
       {
-        "title": "illi",
+        "title": "IllI",
         "position": "DF",
         "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
         "technologies": ["C"],
