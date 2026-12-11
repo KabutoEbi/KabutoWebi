@@ -144,7 +144,7 @@
         "title": "PBDB",
         "position": "MF",
         "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
-        "technologies": ["React", "Firebase"],
+        "technologies": ["JavaScript"],
         "isInDevelopment": false,
         "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/PBDB","isExternal": true },
           { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
