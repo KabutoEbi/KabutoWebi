@@ -28,7 +28,7 @@ export default function TeamRoster({
               <h3 className="border-b-2 border-teal-500 pb-3 text-xl font-extrabold">
                 {teamLabels[team] ?? team}
               </h3>
-              <div className="mt-5 grid gap-6">
+              <div className="grid gap-0">
                 {positions.map((position) => {
                   const positionWorks = teamWorks.filter(
                     (work) => (work.position || "未設定") === position,
@@ -36,7 +36,7 @@ export default function TeamRoster({
 
                   return (
                     <section
-                      className="bg-teal-50/70 p-3 ring-1 ring-teal-100 sm:p-5"
+                      className="p-3 sm:p-5"
                       key={`${team}-${position}`}
                     >
                       <h4 className="font-black text-teal-600">{position}</h4>
@@ -46,7 +46,7 @@ export default function TeamRoster({
                           <li>-</li>
                         </ul>
                       ) : (
-                        <ul className="mt-3 grid list-none gap-3 p-0">
+                        <ul className="mt-3 grid list-none gap-0 p-0">
                           {positionWorks.map((work) => (
                             <li key={`${team}-${work.position}-${work.title}`}>
                               <WorkCard work={work} />
