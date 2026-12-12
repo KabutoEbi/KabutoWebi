@@ -4,9 +4,12 @@ export type WorkLink = {
   isExternal: boolean;
 };
 
+export type WorkCategory = "hardware" | "game" | "site" | "app" | "other";
+
 export type Work = {
   title: string;
   position: string;
+  category: WorkCategory;
   description: string;
   technologies: readonly string[];
   isInDevelopment: boolean;

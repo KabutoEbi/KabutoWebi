@@ -4,6 +4,7 @@
       {
         "title": "KabutoWebi",
         "position": "GK",
+        "category": "site",
         "description": "このサイトです．",
         "technologies": ["TypeScript", "Next.js"],
         "isInDevelopment": false,
@@ -12,6 +13,7 @@
       {
         "title": "Procon37_Kyogi",
         "position": "DF",
+        "category": "other",
         "description": "第37回プロコン(香川)競技部門のソースコードです．",
         "technologies": ["C++", "Python"],
         "isInDevelopment": false,
@@ -20,6 +22,7 @@
       {
         "title": "REIZIN",
         "position": "DF",
+        "category": "game",
         "description": "ホラーゲームと格ゲーを組み合わせたゲームです．",
         "technologies": ["Unity", "Blender"],
         "isInDevelopment": true,
@@ -28,6 +31,7 @@
       {
         "title": "RideLogApp",
         "position": "DF",
+        "category": "app",
         "description": "自転車の走行距離，走行時間を記録するアプリです．クローズドテストで公開を断念．",
         "technologies": ["Flutter"],
         "isInDevelopment": false,
@@ -36,6 +40,7 @@
       {
         "title": "IllI",
         "position": "DF",
+        "category": "other",
         "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
         "technologies": ["C"],
         "isInDevelopment": false,
@@ -44,6 +49,7 @@
       {
         "title": "Watson",
         "position": "MF",
+        "category": "app",
         "description": "対話型AIを作ってみた．既存のLLMを使うのはあまり面白くなかったので，LLM自作してみたい．",
         "technologies": ["HTML/CSS", "Python", "Ollama"],
         "isInDevelopment": false,
@@ -52,6 +58,7 @@
       {
         "title": "Body Balancer",
         "position": "MF",
+        "category": "hardware",
         "description": "座るだけで体の姿勢状態を測定する座布団型デバイスです．",
         "technologies": ["JetsonNano", "Raspberry Pi", "Python"],
         "isInDevelopment": false,
@@ -60,6 +67,7 @@
       {
         "title": "Slay the Rust: 錆斬",
         "position": "MF",
+        "category": "game",
         "description": "江戸の街で武士たちが斬り合うゲームです．",
         "technologies": ["Unity", "C#", "Blender"],
         "isInDevelopment": true,
@@ -68,6 +76,7 @@
       {
         "title": "賽の河原の石積み",
         "position": "FW",
+        "category": "game",
         "description": "自作ゲームです．仏教徒の人はプレイしない方がいいかもしれません．",
         "technologies": ["Unity", "C#"],
         "isInDevelopment": false,
@@ -76,6 +85,7 @@
       {
         "title": "ぷらなび.pig",
         "position": "FW",
+        "category": "hardware",
         "description": "貯金箱×塗り絵×メダルゲームを組み合わせた目標達成ツールです．",
         "technologies": ["Arduino"],
         "isInDevelopment": false,
@@ -84,6 +94,7 @@
       {
         "title": "2進数時計",
         "position": "FW",
+        "category": "hardware",
         "description": "現在時刻を2進数で表示する時計です．時刻を読み終わったときには次のLEDが点灯してるでしょう．",
         "technologies": ["Arduino", "Python"],
         "isInDevelopment": false,
@@ -95,6 +106,7 @@
       {
         "title": "miniSNS",
         "position": "GK",
+        "category": "app",
         "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
         "technologies": ["Flutter", "Firebase"],
         "isInDevelopment": false,
@@ -103,6 +115,7 @@
       {
         "title": "vsG",
         "position": "GK",
+        "category": "game",
         "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．",
         "technologies": ["Unity", "C#"],
         "isInDevelopment": false,
@@ -111,6 +124,7 @@
       {
         "title": "diary-app",
         "position": "GK",
+        "category": "site",
         "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
         "technologies": ["React", "Firebase"],
         "isInDevelopment": false,
@@ -119,6 +133,7 @@
       {
         "title": "自動販売機",
         "position": "DF",
+        "category": "hardware",
         "description": "簡易的な自動販売機です．ボタンを押すとチロルチョコが出てきます．",
         "technologies": ["Arduino"],
         "isInDevelopment": false,
@@ -127,6 +142,7 @@
       {
         "title": "Mope",
         "position": "DF",
+        "category": "app",
         "description": "秘匿性の高いDM専用アプリです．設計段階で悩み中です．",
         "technologies": ["Flutter"],
         "isInDevelopment": true,
@@ -135,6 +151,7 @@
       {
         "title": "Himite",
         "position": "DF",
+        "category": "app",
         "description": "気軽に遊びや外食の募集を行える募集特化型のSNSです．",
         "technologies": ["Flutter"],
         "isInDevelopment": true,
@@ -143,6 +160,7 @@
       {
         "title": "PBDB",
         "position": "MF",
+        "category": "site",
         "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
         "technologies": ["JavaScript"],
         "isInDevelopment": false,
@@ -152,6 +170,7 @@
       {
         "title": "git-kusa",
         "position": "MF",
+        "category": "app",
         "description": "自分のMac専用のGitHubの草を表示するウィジェットです．",
         "technologies": ["Swift"],
         "isInDevelopment": false,
@@ -160,6 +179,7 @@
       {
         "title": "遠回しに伝える",
         "position": "FW",
+        "category": "other",
         "description": "LINEスタンプ",
         "technologies": ["ibisPaint"],
         "isInDevelopment": false,
@@ -168,6 +188,7 @@
       {
         "title": "veryfunny",
         "position": "FW",
+        "category": "other",
         "description": "とてもおもしろい",
         "technologies": ["洒落た言葉遣い"],
         "isInDevelopment": false,

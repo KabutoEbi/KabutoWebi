@@ -36,7 +36,7 @@ function getRosterOrder(worksByTeam: WorksByTeam) {
 }
 
 export default function PlayersPage() {
-  const worksByTeam: WorksByTeam = worksData.works;
+  const worksByTeam = worksData.works as WorksByTeam;
   const { positions, teams } = getRosterOrder(worksByTeam);
 
   return (
