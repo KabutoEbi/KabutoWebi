@@ -158,13 +158,13 @@
         "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Himite","isExternal": true }]
       },
       {
-        "title": "PBDB",
+        "title": "EBIBLIO",
         "position": "MF",
         "category": "site",
         "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
         "technologies": ["JavaScript"],
         "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/PBDB","isExternal": true },
+        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/EBIBLIO.git","isExternal": true },
           { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
       },
       {
