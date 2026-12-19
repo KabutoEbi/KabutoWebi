@@ -15,53 +15,50 @@ export default function TeamRoster({
   worksByTeam,
 }: Props) {
   return (
-    <section aria-labelledby="player-list-title" className="mt-12">
-      <h2 className="sr-only" id="player-list-title">
-        チーム別選手一覧
-      </h2>
-      <div className="mt-5 grid gap-10">
-        {teams.map((team) => {
-          const teamWorks = worksByTeam[team] ?? [];
-
-          return (
-            <section key={team}>
-              <h3 className="border-b-2 border-teal-500 pb-3 text-xl font-extrabold">
-                {teamLabels[team] ?? team}
-              </h3>
-              <div className="grid gap-0">
-                {positions.map((position) => {
-                  const positionWorks = teamWorks.filter(
-                    (work) => (work.position || "未設定") === position,
-                  );
-
-                  return (
-                    <section
-                      className="p-3 sm:p-5"
-                      key={`${team}-${position}`}
-                    >
-                      <h4 className="font-black text-teal-600">{position}</h4>
-                      {positionWorks.length === 0 ? (
-                        <ul className="mt-3 pl-6 text-slate-500">
-                          <li>-</li>
-                          <li>-</li>
-                        </ul>
-                      ) : (
-                        <ul className="mt-3 grid list-none gap-0 p-0">
-                          {positionWorks.map((work) => (
-                            <li key={`${team}-${work.position}-${work.title}`}>
-                              <WorkCard work={work} />
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </section>
-                  );
-                })}
+    <section aria-label="チーム別選手一覧">
+      <nav aria-label="チーム選択" className="squad-index">
+        {teams.map(team => (
+          <a key={team} href={`#squad-${team}`}>{teamLabels[team] ?? team} <span aria-hidden="true">↓</span></a>
+        ))}
+      </nav>
+      {teams.map(team => {
+        const works = worksByTeam[team] ?? [];
+        const assignedNumbers = new Set(works.map(work => work.shirtNumber));
+        let nextReserveNumber = 12;
+        const players = works.map((work, index) => {
+          if (team !== "sub") return { work, number: index + 1 };
+          if (work.shirtNumber !== undefined) return { work, number: work.shirtNumber };
+          while (assignedNumbers.has(nextReserveNumber)) nextReserveNumber++;
+          return { work, number: nextReserveNumber++ };
+        });
+        return (
+          <section key={team} id={`squad-${team}`} className="squad-section">
+            <header className="section-heading">
+              <div>
+                <p className="section-label">{teamLabels[team] ?? team}</p>
+                <h2>{team === "main" ? "FIRST TEAM" : team === "sub" ? "RESERVES" : team}</h2>
               </div>
-            </section>
-          );
-        })}
-      </div>
+              <p className="roster-count">{players.length} 選手</p>
+            </header>
+            {positions.map(position => {
+              const line = players.filter(({ work }) => (work.position || "未設定") === position);
+              if (!line.length) return null;
+              return (
+                <section className="roster-line" key={position}>
+                  <h3>{position}</h3>
+                  <ul>
+                    {line.map(({ work, number }) => (
+                      <li id={`${team}-player-${number}`} key={number}>
+                        <WorkCard work={work} number={number} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </section>
+        );
+      })}
     </section>
   );
 }

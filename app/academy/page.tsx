@@ -5,13 +5,13 @@ import PageTitle from "../_components/PageTitle";
 export default function AcademyPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-9 sm:px-8 sm:py-14">
-      <PageTitle>下部組織</PageTitle>
+      <PageTitle english="ACADEMY">下部組織</PageTitle>
 
       <ul className="mt-8 grid list-none gap-4 p-0">
         {academyData.links.map((link) => (
           <li key={link.name}>
             <a
-              className="flex min-h-24 items-center gap-4 border-l-4 border-teal-500 bg-white p-4 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:min-h-28 sm:gap-6 sm:p-6"
+              className="flex min-h-24 items-center gap-4 border-l-4 border-navy-500 bg-white p-4 text-inherit no-underline ring-1 ring-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:min-h-28 sm:gap-6 sm:p-6"
               href={link.url}
               rel="noopener noreferrer"
               target="_blank"

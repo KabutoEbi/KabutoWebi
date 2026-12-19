@@ -105,6 +105,7 @@
     "sub": [
       {
         "title": "miniSNS",
+        "shirtNumber": 12,
         "position": "GK",
         "category": "app",
         "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
@@ -114,6 +115,7 @@
       },
       {
         "title": "vsG",
+        "shirtNumber": 13,
         "position": "GK",
         "category": "game",
         "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．",
@@ -123,6 +125,7 @@
       },
       {
         "title": "diary-app",
+        "shirtNumber": 23,
         "position": "GK",
         "category": "site",
         "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",

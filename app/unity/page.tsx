@@ -12,7 +12,7 @@ export default function UnityPage() {
       <iframe
         allow="fullscreen"
         allowFullScreen
-        className="mx-auto mt-6 block aspect-[8/5] w-full max-w-4xl border-4 border-teal-500 bg-[#231f20] sm:mt-8"
+        className="mx-auto mt-6 block aspect-[8/5] w-full max-w-4xl border-4 border-navy-500 bg-[#231f20] sm:mt-8"
         src="/unity-build/index.html"
         title="賽の河原の石積み"
       />

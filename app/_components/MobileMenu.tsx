@@ -13,7 +13,7 @@ export default function MobileMenu() {
         aria-controls="mobile-menu"
         aria-expanded={isOpen}
         aria-label={isOpen ? "メニューを閉じる" : "メニューを開く"}
-        className="absolute top-3 left-4 grid size-10 place-items-center text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="grid size-10 place-items-center text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
@@ -39,7 +39,7 @@ export default function MobileMenu() {
       {isOpen && (
         <nav
           aria-label="スマートフォン用メニュー"
-          className="mt-4 grid gap-1"
+          className="absolute inset-x-0 top-full z-20 grid gap-1 border-t border-white/20 bg-[#101829] py-3"
           id="mobile-menu"
         >
           {navigationItems.map(({ href, label }) => (

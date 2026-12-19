@@ -35,7 +35,7 @@ export default function CopyEmailButton() {
   return (
     <button
       aria-label={label}
-      className="absolute top-3 right-3 grid size-10 place-items-center rounded-lg border border-teal-300 bg-teal-50 text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:top-5 sm:right-5"
+      className="absolute top-3 right-3 grid size-10 place-items-center rounded-lg border border-navy-300 bg-navy-50 text-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:top-5 sm:right-5"
       onClick={copyEmail}
       title={title}
       type="button"

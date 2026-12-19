@@ -1,27 +1,18 @@
 import Image from "next/image";
-import { teamNameFont } from "../fonts";
 
 export default function TeamHero() {
   return (
-    <section
-      aria-labelledby="team-name"
-      className="bg-teal-950 text-white"
-    >
-      <div className="mx-auto flex min-h-[22rem] max-w-6xl flex-col items-center justify-center gap-6 px-4 py-12 text-center sm:min-h-[30rem] sm:px-8 sm:py-16">
-        <Image
-          alt="FC. KabutoEbiのエンブレム"
-          className="size-36 object-contain drop-shadow-xl sm:size-52"
-          height={208}
-          priority
-          src="/images/emblem.png"
-          width={208}
-        />
-        <h1
-          className={`${teamNameFont.className} text-5xl tracking-wide sm:text-7xl lg:text-8xl`}
-          id="team-name"
-        >
-          FC. KabutoEbi
-        </h1>
+    <section className="club-hero" aria-labelledby="team-name">
+      <div className="jersey" aria-hidden="true" />
+      <div className="club-wrap hero-inner">
+        <div className="hero-copy">
+          <h1 id="team-name">FC.<br />KABUTOEBI<span>.</span></h1>
+        </div>
+        <div className="crest-stage">
+          <div className="crest-orbit" aria-hidden="true"><i /><b /></div>
+          <Image alt="FC. KabutoEbiのエンブレム" src="/images/emblem.png" width={225} height={278} preload className="hero-crest" />
+          <small>EST. 2026</small>
+        </div>
       </div>
     </section>
   );

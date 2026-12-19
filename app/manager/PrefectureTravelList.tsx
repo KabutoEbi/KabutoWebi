@@ -19,21 +19,21 @@ export default function PrefectureTravelList({ visited }: { visited: readonly st
           className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[6rem_minmax(0,1fr)]"
           key={region.name}
         >
-          <h3 className="text-sm font-extrabold text-teal-950 sm:text-base">
+          <h3 className="text-sm font-extrabold text-navy-950 sm:text-base">
             {region.name}
           </h3>
-          <ul className="flex list-none gap-2 overflow-x-auto p-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex flex-wrap gap-1.5">
             {region.prefectures.map((prefecture) => {
               const isVisited = visitedPrefectures.has(prefecture);
 
               return (
                 <li
-                  className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm font-semibold ${
-                    isVisited ? "bg-teal-500 text-white" : "bg-slate-100 text-slate-500"
+                  className={`shrink-0 px-2.5 py-1.5 text-sm font-semibold ${
+                    isVisited ? "bg-navy-900 text-white" : "bg-white text-slate-500"
                   }`}
                   key={prefecture}
                 >
-                  {prefecture}
+                  {prefecture}{isVisited && <span className="sr-only">（訪問済み）</span>}
                 </li>
               );
             })}

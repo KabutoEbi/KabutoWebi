@@ -1,0 +1,42 @@
+.squad-cover { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 6%; padding-block: clamp(36px, 4.5vw, 70px); }
+.formation-stat { display: inline-flex; flex-direction: column; gap: 5px; border-top: 1px solid #67717b; margin-top: 25px; padding-top: 12px; }
+.formation-stat dt { font: 700 10px var(--mono); letter-spacing: .17em; }
+.formation-stat dd { font: italic 900 32px/1 var(--display); color: var(--highlight); }
+.tactics-board { position: relative; min-width: 0; background: repeating-linear-gradient(90deg,var(--color-navy-900) 0 10%,var(--color-navy-800) 10% 20%); border: 4px solid var(--ink); outline: 1px solid var(--color-navy-500); box-shadow: 8px 8px 0 #081322; }
+.pitch-markings { display: block; width: 100%; height: auto; color: #e0eaf9cf; }
+.pitch-formation { position: absolute; inset: 4% 2%; display: flex; }
+.pitch-line { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-around; }
+.pitch-line li { display: grid; justify-items: center; padding-inline: 2px; }
+.pitch-uniform { position: relative; display: grid; }
+.shirt { width: 40px; height: 33px; padding-top: 6px; text-align: center; background: var(--paper); color: var(--ink); font: 900 15px var(--mono); clip-path: polygon(25% 0,39% 0,44% 8%,56% 8%,61% 0,75% 0,100% 23%,86% 44%,75% 37%,75% 100%,25% 100%,25% 37%,14% 44%,0 23%); }
+.keeper { background: var(--highlight); }
+.pitch-name { max-width: 100%; color: white; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: bold; font-size: clamp(10px,1vw,14px); }
+.pitch-status { position: absolute; bottom: 0; right: 10%; width: 6px; height: 9px; rotate: 9deg; background: #ed745b; }
+.squad-index { display: flex; gap: 8px; flex-wrap: wrap; }
+.squad-index a { display: flex; gap: 28px; padding: 9px 16px; border: 1px solid var(--ink); font-size: 13px; font-weight: 700; }
+.squad-index a:hover { background: var(--highlight); }
+.squad-section { margin-top: 36px; scroll-margin-top: 18px; }
+.roster-count { font: bold 13px var(--mono); }
+.roster-line { display: grid; grid-template-columns: clamp(60px,10vw,150px) minmax(0,1fr); border-top: 2px solid var(--ink); }
+.roster-line h3 { padding: 12px 0; font: italic 900 clamp(28px,4vw,52px)/1 var(--display); color: var(--color-navy-800); }
+.roster-line ul { min-width: 0; }
+.roster-line li:target { outline: 2px solid var(--color-navy-500); outline-offset: -2px; background: var(--color-navy-50); }
+.player-card { background: #ffffff9c; border-bottom: 1px solid var(--line); }
+.player-card summary { list-style: none; display: grid; grid-template-columns: 2ch minmax(0,1fr) auto auto; align-items: center; gap: clamp(10px,2vw,30px); padding: 16px clamp(10px,2vw,24px); cursor: pointer; }
+.player-card summary::-webkit-details-marker { display: none; }
+.player-card summary:hover, .player-card[open] summary { background: var(--color-navy-100); }
+.player-card strong { overflow-wrap: anywhere; font-size: clamp(16px,1.7vw,22px); }
+.player-number { font: italic 900 22px/1 var(--display); color: var(--color-navy-600); }
+.player-toggle { width: 20px; height: 20px; }
+.player-card[open] .player-toggle-vertical { display: none; }
+.player-notes { padding: 16px clamp(12px,3vw,40px) 22px; background: white; }
+@media(max-width: 700px) {
+  .squad-cover { grid-template-columns: 1fr; gap: 24px; }
+  .squad-cover > div:first-child { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  .squad-cover .section-label { grid-column: 1 / -1; }
+  .formation-stat { align-self: end; margin-top: 0; }
+}
+
+@media (max-width: 450px) {
+  .shirt { width: 28px; height: 24px; padding-top: 4px; font-size: 12px; }
+}

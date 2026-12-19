@@ -1,3 +1,4 @@
+import "./manager.css";
 import Image from "next/image";
 import managerData from "../../data/manager.json";
 import iconImage from "../../public/images/icon.png";
@@ -8,21 +9,19 @@ import { emailAddress } from "./constants";
 
 type InfoRow = { label: string; value: string };
 
-const cardClass = "border-t-4 border-teal-500 bg-white p-5 text-center ring-1 ring-slate-200 sm:p-8";
-
 function InfoTable({ rows }: { rows: readonly InfoRow[] }) {
   return (
-    <table className="mx-auto w-full max-w-2xl border-collapse">
+    <table className="w-full border-collapse">
       <tbody>
         {rows.map((row) => (
           <tr key={row.label}>
             <th
-              className="border-b border-teal-100 py-3 pr-3 text-left text-sm font-semibold sm:pr-4 sm:text-base"
+              className="border-b border-navy-100 py-3 pr-3 text-left text-sm font-semibold sm:pr-4 sm:text-base"
               scope="row"
             >
               {row.label}
             </th>
-            <td className="border-b border-teal-100 py-3 pl-2 text-right text-sm text-slate-600 sm:text-base">
+            <td className="border-b border-navy-100 py-3 pl-2 text-right text-sm text-slate-600 sm:text-base">
               {row.value}
             </td>
           </tr>
@@ -34,67 +33,60 @@ function InfoTable({ rows }: { rows: readonly InfoRow[] }) {
 
 export default function ManagerPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-9 sm:px-8 sm:py-14">
-      <h1 className="mx-auto w-fit border-b-4 border-teal-500 px-3 pb-2 text-center text-3xl font-black tracking-tight">
-        監督
-      </h1>
-
-      <div className="mt-8 grid gap-5">
-        <section className={cardClass}>
-          <div className="flex flex-col items-center gap-4">
-            <div>
-              <h2 className="text-xl font-extrabold">KabutoEbi</h2>
+    <main>
+      <header className="club-hero">
+        <div className="jersey" aria-hidden="true" />
+        <div className="club-wrap manager-cover">
+          <div>
+            <p className="section-label">監督プロフィール</p>
+            <h1 className="club-headline">KabutoEbi<span>.</span></h1>
+            <div className="manager-bio">
+              {managerData.profile.map(line => <p key={line}>{line}</p>)}
             </div>
-            <Image
-              alt="KabutoEbiのアイコン"
-              className="h-auto w-40 rounded-full sm:w-48"
-              preload
-              src={iconImage}
-            />
           </div>
-          <div className="mt-6 space-y-2 leading-7 text-slate-600">
-            {managerData.profile.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        </section>
+          <figure className="staff-pass">
+            <figcaption><span>FC. KABUTOEBI</span><span>STAFF</span></figcaption>
+            <div className="staff-portrait"><Image alt="KabutoEbiのアイコン" preload src={iconImage} sizes="(max-width: 650px) 230px, 300px" /></div>
+            <p>HEAD COACH</p>
+          </figure>
+        </div>
+      </header>
 
-        <section className={`${cardClass} relative`}>
+      <div className="club-wrap manager-content">
+        <section className="manager-contact">
+          <h2>メールアドレス</h2>
+          <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
           <CopyEmailButton />
-          <h2 className="mb-4 px-10 text-xl font-extrabold">メールアドレス</h2>
-          <p className="[overflow-wrap:anywhere] text-slate-600">
-            {emailAddress}
-          </p>
         </section>
 
-        <section className={cardClass}>
-          <h2 className="mb-5 text-xl font-extrabold">技術スタック</h2>
+        <section className="manager-skills">
+          <header className="manager-heading"><p className="section-label">技術スタック</p><h2>SKILL SET</h2></header>
           <InfoTable rows={managerData.techStack} />
         </section>
 
-        <section className={cardClass}>
-          <h2 className="mb-5 text-xl font-extrabold">ロードバイク</h2>
+        <section>
+          <header className="manager-heading"><p className="section-label">ロードバイク</p><h2>ROAD BIKE</h2></header>
           <Image
             alt="LOUIS GARNEAU AXISのロードバイク"
-            className="mx-auto h-auto w-full max-w-lg"
+            className="bike-photo"
+            sizes="(max-width: 760px) 89vw, 55vw"
             src={roadbikeImage}
           />
-          <div className="mt-6 grid gap-8">
-            <div>
-              <h3 className="mb-3 font-bold">スペック</h3>
-              <InfoTable rows={managerData.bikeSpecs} />
-            </div>
-            <div>
-              <h3 className="mb-3 font-bold">ライディングデータ</h3>
-              <InfoTable rows={managerData.ridingData} />
-              <p className="mt-4 text-slate-500">そろそろ新しいの欲しい</p>
-            </div>
-          </div>
+          <dl className="riding-stats" aria-label="ライディングデータ">
+            {managerData.ridingData.map(row => (
+              <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
+            ))}
+          </dl>
+          <h3 className="mt-5 font-bold">スペック</h3>
+          <InfoTable rows={managerData.bikeSpecs} />
+          <p className="mt-3 text-sm text-slate-600">そろそろ新しいの欲しい</p>
         </section>
 
-        <section className={cardClass}>
-          <h2 className="mb-5 text-xl font-extrabold">一人旅</h2>
-          <p className="font-semibold">これまでに訪れた都道府県</p>
+        <section className="travel-record">
+          <header className="manager-heading">
+            <p className="section-label">一人旅</p><h2>TRAVEL LOG</h2>
+          </header>
+          <p>訪れた都道府県 <strong>{managerData.visitedPrefectures.length} / 47</strong></p>
           <PrefectureTravelList visited={managerData.visitedPrefectures} />
         </section>
       </div>

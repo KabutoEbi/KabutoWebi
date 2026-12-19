@@ -7,6 +7,7 @@ export type WorkLink = {
 export type WorkCategory = "hardware" | "game" | "site" | "app" | "other";
 
 export type Work = {
+  shirtNumber?: number;
   title: string;
   position: string;
   category: WorkCategory;

@@ -3,39 +3,25 @@ import type { Work } from "../types";
 import WorkCategoryIcon from "./WorkCategoryIcon";
 
 const linkClassName =
-  "inline-block rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600";
+  "inline-block border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold hover:bg-navy-100 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600";
 
-export default function WorkCard({ work }: { work: Work }) {
+export default function WorkCard({ work, number }: { work: Work; number: number }) {
   return (
-    <details className="group border-l-4 border-teal-500 bg-white p-4 ring-1 ring-slate-200 sm:p-5">
-      <summary className="cursor-pointer list-none text-lg font-bold [&::-webkit-details-marker]:hidden">
-        <span className="inline-flex w-full flex-wrap items-center gap-2 align-middle sm:gap-3">
-          <span className="inline-flex items-center gap-2">
-            <WorkCategoryIcon category={work.category} />
-            <span>{work.title}</span>
-          </span>
-          <ul
-            aria-label="使用技術"
-            className="m-0 hidden list-none flex-wrap gap-2 p-0 text-sm font-normal group-open:flex"
-          >
-            {work.technologies.map((technology) => (
-              <li
-                className="rounded-md bg-teal-50 px-2.5 py-1 text-teal-800"
-                key={technology}
-              >
-                {technology}
-              </li>
-            ))}
-          </ul>
-          {work.isInDevelopment && (
-            <span className="ml-auto hidden shrink-0 rounded-full border border-red-300 bg-red-50 px-2.5 py-1 text-sm font-semibold text-red-700 group-open:inline-block">
-              開発中
-            </span>
-          )}
-        </span>
+    <details className="player-card">
+      <summary>
+        <span className="player-number">{String(number).padStart(2, "0")}</span>
+        <strong>{work.title}</strong>
+        <WorkCategoryIcon category={work.category} />
+        <svg className="player-toggle" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M5 12h14" />
+          <path className="player-toggle-vertical" d="M12 5v14" />
+        </svg>
       </summary>
-
-      <div className="mt-4 border-t border-teal-100 pt-4">
+      <div className="player-notes">
+        <ul className="mb-3 flex flex-wrap gap-2 text-xs" aria-label="使用技術">
+          {work.technologies.map(technology => <li key={technology} className="bg-slate-100 px-2 py-1">{technology}</li>)}
+        </ul>
+        {work.isInDevelopment && <p className="mb-2 text-xs font-bold text-red-700">開発中</p>}
         <p className="leading-7 text-slate-600">{work.description}</p>
         {work.urls.length > 0 && (
           <ul

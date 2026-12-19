@@ -38,8 +38,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html className="bg-teal-500 overscroll-y-none" lang="ja">
-      <body className="m-0 flex min-h-screen flex-col bg-slate-50 text-slate-900 overscroll-y-none">
+    <html className="overscroll-y-none" lang="ja">
+      <body className="m-0 flex min-h-screen flex-col overscroll-y-none">
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
