@@ -29,7 +29,7 @@ export default function PrefectureTravelList({ visited }: { visited: readonly st
               return (
                 <li
                   className={`shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-semibold ${
-                    isVisited ? "bg-lime-300 text-black" : "bg-zinc-900 text-zinc-400"
+                    isVisited ? "bg-emerald-400 text-black" : "bg-zinc-900 text-zinc-400"
                   }`}
                   key={prefecture}
                 >

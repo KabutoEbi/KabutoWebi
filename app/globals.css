@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: dark;
-  --accent: #c3fa65;
+  --accent: var(--color-emerald-400);
   --muted: #a4a4aa;
   --line: #27272a;
   --panel: #141415;

@@ -2,7 +2,7 @@ import type { IconType } from "react-icons";
 import {
   SiArduino, SiBlender, SiC, SiCplusplus, SiCss, SiFirebase, SiFlutter,
   SiHtml5, SiJavascript, SiNextdotjs, SiNvidia, SiOllama, SiPython,
-  SiRaspberrypi, SiReact, SiSwift, SiTypescript, SiUnity,
+  SiRaspberrypi, SiReact, SiSwift, SiTypescript, SiUnity, SiYolo,
 } from "react-icons/si";
 import { TbBrandCSharp, TbBrush, TbCode } from "react-icons/tb";
 
@@ -26,6 +26,7 @@ const icons: Readonly<Record<string, IconType>> = {
   Swift: SiSwift,
   TypeScript: SiTypescript,
   Unity: SiUnity,
+  YOLO: SiYolo,
   ibisPaint: TbBrush,
 };
 

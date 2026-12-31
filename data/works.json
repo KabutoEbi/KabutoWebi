@@ -20,6 +20,15 @@
     },
     {
       "number": "03",
+      "title": "トロッコアドベンチャー",
+      "category": "hardware",
+      "description": "高専祭で展示した某ネプリーグのトロッコアドベンチャーです．たくさんの客に遊んでもらえて良かったです．",
+      "technologies": ["Unity", "Blender", "Arduino", "YOLO"],
+      "isInDevelopment": false,
+      "urls": []
+    },
+    {
+      "number": "04",
       "title": "REIZIN",
       "category": "game",
       "description": "ホラーゲームと格ゲーを組み合わせたゲームです．",
@@ -28,7 +37,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/REIZIN", "isExternal": true }]
     },
     {
-      "number": "04",
+      "number": "05",
       "title": "RideLogApp",
       "category": "app",
       "description": "自転車の走行距離，走行時間を記録するアプリです．クローズドテストで公開を断念．",
@@ -37,7 +46,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/RideLogApp", "isExternal": true }]
     },
     {
-      "number": "05",
+      "number": "06",
       "title": "IllI",
       "category": "other",
       "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
@@ -46,7 +55,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/IllI","isExternal": true }]
     },
     {
-      "number": "06",
+      "number": "07",
       "title": "Watson",
       "category": "app",
       "description": "対話型AIを作ってみた．既存のLLMを使うのはあまり面白くなかったので，LLM自作してみたい．",
@@ -55,7 +64,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Watson", "isExternal": true }]
     },
     {
-      "number": "07",
+      "number": "08",
       "title": "Body Balancer",
       "category": "hardware",
       "description": "座るだけで体の姿勢状態を測定する座布団型デバイスです．",
@@ -64,7 +73,7 @@
       "urls": [{ "label": "資料", "url": "https://drive.google.com/file/d/1qRbASGgWBVy6I860xdmvNxihezG-eAx7/view", "isExternal": true }]
     },
     {
-      "number": "08",
+      "number": "09",
       "title": "Slay the Rust: 錆斬",
       "category": "game",
       "description": "江戸の街で武士たちが斬り合うゲームです．",
@@ -73,7 +82,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/sabizan", "isExternal": true }]
     },
     {
-      "number": "09",
+      "number": "10",
       "title": "賽の河原の石積み",
       "category": "game",
       "description": "自作ゲームです．仏教徒の人はプレイしない方がいいかもしれません．",
@@ -82,7 +91,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }, { "label": "遊ぶ", "url": "/unity", "isExternal": false }]
     },
     {
-      "number": "10",
+      "number": "11",
       "title": "ぷらなび.pig",
       "category": "hardware",
       "description": "貯金箱×塗り絵×メダルゲームを組み合わせた目標達成ツールです．",
@@ -91,7 +100,7 @@
       "urls": [{ "label": "コンテストサイト", "url": "https://protopedia.net/prototype/6398", "isExternal": true }]
     },
     {
-      "number": "11",
+      "number": "12",
       "title": "2進数時計",
       "category": "hardware",
       "description": "現在時刻を2進数で表示する時計です．時刻を読み終わったときには次のLEDが点灯してるでしょう．",
@@ -101,7 +110,7 @@
       { "label": "Qiita", "url": "https://qiita.com/KabutoEbi/items/16753cae7f433e0ec461", "isExternal": true }]
     },
     {
-      "number": "12",
+      "number": "13",
       "title": "miniSNS",
       "category": "app",
       "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
@@ -110,7 +119,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }]
     },
     {
-      "number": "13",
+      "number": "14",
       "title": "vsG",
       "category": "game",
       "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．",
@@ -119,7 +128,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/vsG", "isExternal": true }]
     },
     {
-      "number": "14",
+      "number": "15",
       "title": "diary-app",
       "category": "site",
       "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
@@ -128,7 +137,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/diary-app", "isExternal": true }]
     },
     {
-      "number": "15",
+      "number": "16",
       "title": "自動販売機",
       "category": "hardware",
       "description": "簡易的な自動販売機です．ボタンを押すとチロルチョコが出てきます．",
@@ -137,7 +146,7 @@
       "urls": [{ "label": "YouTube", "url": "https://youtube.com/shorts/h0v0p4pKwqg?si=ggFtV9GUNWpKf2Uu", "isExternal": true }]
     },
     {
-      "number": "16",
+      "number": "17",
       "title": "Mope",
       "category": "app",
       "description": "秘匿性の高いDM専用アプリです．設計段階で悩み中です．",
@@ -146,7 +155,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Mope","isExternal": true }]
     },
     {
-      "number": "17",
+      "number": "18",
       "title": "Himite",
       "category": "app",
       "description": "気軽に遊びや外食の募集を行える募集特化型のSNSです．",
@@ -155,7 +164,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Himite","isExternal": true }]
     },
     {
-      "number": "18",
+      "number": "19",
       "title": "EBIBLIO",
       "category": "site",
       "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
@@ -165,7 +174,7 @@
       { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
     },
     {
-      "number": "19",
+      "number": "20",
       "title": "git-kusa",
       "category": "app",
       "description": "自分のMac専用のGitHubの草を表示するウィジェットです．",
@@ -174,7 +183,7 @@
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/git-kusa", "isExternal": true }]
     },
     {
-      "number": "20",
+      "number": "21",
       "title": "遠回しに伝える",
       "category": "other",
       "description": "LINEスタンプ",
@@ -183,7 +192,7 @@
       "urls": [{ "label": "LINE Store", "url": "https://store.line.me/stickershop/product/30147548/ja", "isExternal": true }]
     },
     {
-      "number": "21",
+      "number": "22",
       "title": "veryfunny",
       "category": "other",
       "description": "とてもおもしろい",
