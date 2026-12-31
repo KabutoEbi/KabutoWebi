@@ -22,7 +22,7 @@
       "number": "03",
       "title": "トロッコアドベンチャー",
       "category": "hardware",
-      "description": "高専祭で展示した某ネプリーグのトロッコアドベンチャーです．たくさんの客に遊んでもらえて良かったです．",
+      "description": "高専祭で展示した某ネプリーグのトロッコアドベンチャーです．小数精鋭かつ短期間の製作でしたが，本番しっかり動いてくれて，たくさんの客に遊んでもらえて良かったです．筐体担当でした．",
       "technologies": ["Unity", "Blender", "Arduino", "YOLO"],
       "isInDevelopment": false,
       "urls": []
@@ -31,7 +31,7 @@
       "number": "04",
       "title": "REIZIN",
       "category": "game",
-      "description": "ホラーゲームと格ゲーを組み合わせたゲームです．",
+      "description": "ホラーゲームと格ゲーを組み合わせたゲームです．近畿霊務局に触発されて作り始めました．",
       "technologies": ["Unity", "Blender"],
       "isInDevelopment": true,
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/REIZIN", "isExternal": true }]
@@ -40,7 +40,7 @@
       "number": "05",
       "title": "RideLogApp",
       "category": "app",
-      "description": "自転車の走行距離，走行時間を記録するアプリです．クローズドテストで公開を断念．",
+      "description": "自転車の走行距離，走行時間を記録するアプリです．初めて公開までやろうとしたものの，クローズドテストの12人以上のテスターで断念．",
       "technologies": ["Flutter"],
       "isInDevelopment": false,
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/RideLogApp", "isExternal": true }]
@@ -67,7 +67,7 @@
       "number": "08",
       "title": "Body Balancer",
       "category": "hardware",
-      "description": "座るだけで体の姿勢状態を測定する座布団型デバイスです．",
+      "description": "DCON2025に出した，座るだけで体の姿勢状態を測定する座布団型デバイスです．ソフトを担当しました．",
       "technologies": ["JetsonNano", "Raspberry Pi", "Python"],
       "isInDevelopment": false,
       "urls": [{ "label": "資料", "url": "https://drive.google.com/file/d/1qRbASGgWBVy6I860xdmvNxihezG-eAx7/view", "isExternal": true }]
@@ -76,7 +76,7 @@
       "number": "09",
       "title": "Slay the Rust: 錆斬",
       "category": "game",
-      "description": "江戸の街で武士たちが斬り合うゲームです．",
+      "description": "シャンフロで出てきた幕末をもとにした江戸の街で武士たちが斬り合うゲームです．",
       "technologies": ["Unity", "C#", "Blender"],
       "isInDevelopment": true,
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/sabizan", "isExternal": true }]
@@ -94,8 +94,8 @@
       "number": "11",
       "title": "ぷらなび.pig",
       "category": "hardware",
-      "description": "貯金箱×塗り絵×メダルゲームを組み合わせた目標達成ツールです．",
-      "technologies": ["Arduino"],
+      "description": "貯金箱×塗り絵×メダルゲームを組み合わせた目標達成ツールです．Let's Play Android賞ってやつをもらいました．",
+      "technologies": ["Arduino", "Kotlin"],
       "isInDevelopment": false,
       "urls": [{ "label": "コンテストサイト", "url": "https://protopedia.net/prototype/6398", "isExternal": true }]
     },
@@ -122,7 +122,7 @@
       "number": "14",
       "title": "vsG",
       "category": "game",
-      "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．",
+      "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．子供受けがとても良かったです．",
       "technologies": ["Unity", "C#"],
       "isInDevelopment": false,
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/vsG", "isExternal": true }]
@@ -131,7 +131,7 @@
       "number": "15",
       "title": "diary-app",
       "category": "site",
-      "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
+      "description": "初めてReactを使って作った1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
       "technologies": ["React", "Firebase"],
       "isInDevelopment": false,
       "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/diary-app", "isExternal": true }]
@@ -140,7 +140,7 @@
       "number": "16",
       "title": "自動販売機",
       "category": "hardware",
-      "description": "簡易的な自動販売機です．ボタンを押すとチロルチョコが出てきます．",
+      "description": "高専に入ってから初めて複数人で製作した，簡易的な自動販売機です．ボタンを押すとチロルチョコが出てきます．",
       "technologies": ["Arduino"],
       "isInDevelopment": false,
       "urls": [{ "label": "YouTube", "url": "https://youtube.com/shorts/h0v0p4pKwqg?si=ggFtV9GUNWpKf2Uu", "isExternal": true }]
