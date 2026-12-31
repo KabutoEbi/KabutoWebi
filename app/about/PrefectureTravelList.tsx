@@ -13,26 +13,16 @@ export default function PrefectureTravelList({ visited }: { visited: readonly st
   const visitedPrefectures = new Set(visited);
 
   return (
-    <div className="mt-6 grid gap-3 text-left">
+    <div className="travel-regions">
       {regions.map((region) => (
-        <section
-          className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[6rem_minmax(0,1fr)]"
-          key={region.name}
-        >
-          <h3 className="text-sm font-extrabold text-zinc-200 sm:text-base">
-            {region.name}
-          </h3>
-          <ul className="flex flex-wrap gap-1.5">
+        <section key={region.name}>
+          <h3>{region.name}</h3>
+          <ul>
             {region.prefectures.map((prefecture) => {
               const isVisited = visitedPrefectures.has(prefecture);
 
               return (
-                <li
-                  className={`shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-semibold ${
-                    isVisited ? "bg-emerald-400 text-black" : "bg-zinc-900 text-zinc-400"
-                  }`}
-                  key={prefecture}
-                >
+                <li className={isVisited ? "visited" : undefined} key={prefecture}>
                   {prefecture}{isVisited && <span className="sr-only">（訪問済み）</span>}
                 </li>
               );

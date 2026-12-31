@@ -1,62 +1,120 @@
-.profile-cover {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  align-items: center;
-  gap: 40px;
+.about {
+  --section-gap: clamp(36px, 5vw, 72px);
+  --column-gap: clamp(32px, 6vw, 88px);
 }
-.profile-header .section-label { color: var(--accent); margin-bottom: 12px; }
-.profile-bio { line-height: 2.1; margin-top: 28px; font-size: 15px; color: #c1c1c6; }
-.portrait { width: min(88%, 330px); justify-self: center; height: auto; }
-.profile-content {
+
+.about-columns {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
-  gap: clamp(44px, 6vw, 84px);
-  padding-top: 55px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px var(--column-gap);
 }
-.profile-content h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 22px; }
+
+.about-section {
+  margin-top: var(--section-gap);
+  padding-top: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+
+.about h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.about h2 + .about-columns { margin-top: 28px; }
+.about table { margin-top: 12px; }
+.about th svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.profile-header .section-label {
+  color: var(--accent);
+  font: 14px var(--mono);
+  margin-bottom: 10px;
+}
+
+.about .profile-header h1 { font-size: clamp(36px, 5vw, 72px); }
+.profile-bio { line-height: 2; margin-top: 24px; font-size: 15px; color: #c1c1c6; }
+
 .profile-contact {
-  position: relative;
-  grid-column: 1 / -1;
-  padding: 24px 58px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 24rem);
+  margin-top: 28px;
+  padding: 12px 14px 12px 18px;
+  border: 1px solid var(--line);
   background: var(--panel);
-  border-radius: 16px;
+  border-radius: 14px;
   scroll-margin-top: 20px;
 }
-.profile-contact h2 { font-size: 12px; font-weight: 500; letter-spacing: .06em; margin-bottom: 8px; color: var(--muted); }
-.profile-contact > span { display: block; font: 15px var(--mono); overflow-wrap: anywhere; }
+
+.profile-contact h2 { font-size: 12px; font-weight: 500; letter-spacing: .04em; color: var(--muted); }
+.profile-contact span { display: block; margin-top: 4px; font: 14px var(--mono); overflow-wrap: anywhere; }
 .copy-email {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   border: 1px solid #424242;
   border-radius: 12px;
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  transform: translateY(-50%);
 }
-.copy-email:hover { background: #333; }
+.copy-email:hover { color: var(--accent); border-color: var(--accent); }
+
 .bike-photo { border-radius: 14px; width: 100%; height: auto; }
-.riding-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding-block: 22px; text-align: center; }
+.riding-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+  text-align: center;
+}
+.riding-stats > div + div { border-left: 1px solid var(--line); }
 .riding-stats dt { color: var(--muted); font-size: 12px; }
 .riding-stats dd { margin-top: 5px; font-size: clamp(16px, 2vw, 25px); letter-spacing: -.04em; font-weight: 600; }
-.travel-record { grid-column: 1 / -1; }
-.travel-record strong { margin-left: 8px; color: var(--accent); }
-@media(min-width: 1060px) {
-  .travel-record > div { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px 28px; }
+
+.travel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
 }
-@media(max-width: 800px) {
-  .profile-content { grid-template-columns: minmax(0,1fr); }
+.travel-heading p { color: var(--muted); font-size: 14px; }
+.travel-heading strong { margin-left: 8px; color: var(--accent); font: 600 18px var(--mono); }
+.travel-regions { display: grid; column-gap: var(--column-gap); }
+.travel-regions section {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
 }
-@media(max-width: 680px) {
-  .profile-cover { display: flex; flex-direction: column-reverse; align-items: start; gap: 24px; }
-  .portrait { width: 150px; }
-  .profile-bio { font-size: 14px; }
-  .profile-content { padding-top: 32px; }
+.travel-regions ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.travel-regions li {
+  white-space: nowrap;
+  padding: 5px 10px;
+  background: var(--panel);
+  border-radius: 7px;
+  color: var(--muted);
 }
-@media(max-width: 460px) {
-  .profile-contact { padding: 18px 12px; }
-  .copy-email { position: static; transform: none; margin: 12px auto 0; }
+.travel-regions .visited { background: var(--accent); color: #070708; font-weight: 600; }
+
+@media (min-width: 1060px) {
+  .travel-regions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+  }
+}
+
+@media (max-width: 800px) {
+  .about-columns { grid-template-columns: minmax(0, 1fr); }
+  .about .profile-header h1 { font-size: clamp(36px, 9vw, 64px); }
+  .profile-bio { font-size: 14px; margin-top: 18px; }
+  .profile-contact { margin-top: 20px; }
+  .about h2 + .about-columns { margin-top: 20px; }
+}
+
+@media (max-width: 480px) {
+  .profile-contact { padding: 10px 12px; gap: 6px; }
+  .profile-contact span { font-size: 13px; }
+  .travel-regions section { grid-template-columns: 1fr; gap: 8px; }
 }

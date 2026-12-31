@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import BinaryClock from "./_components/BinaryClock";
 import Footer from "./_components/Footer";
 import Header from "./_components/Header";
 import { siteName, siteDescription } from "./site";
@@ -36,6 +37,7 @@ export default function RootLayout({
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
+        <BinaryClock />
         <Analytics />
       </body>
     </html>
