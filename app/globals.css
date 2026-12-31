@@ -195,14 +195,14 @@ html:has(.work-dialog[open]) { overflow: hidden; }
 .work-dialog .work-meta { padding-right: 48px; min-height: 28px; }
 .work-title { margin-block: 20px; font-size: clamp(22px, 3vw, 36px); letter-spacing: -.055em; }
 .work-image {
-  position: relative;
-  aspect-ratio: 16 / 10;
+  display: block;
   width: min(100%, 80dvh);
+  height: auto;
+  max-height: 50dvh;
+  object-fit: contain;
   margin: 24px auto;
-  overflow: hidden;
   border-radius: 12px;
 }
-.work-image img { object-fit: contain; object-position: center; }
 .work-description { color: #d0d0d4; line-height: 2; white-space: pre-line; }
 .work-body section { margin-top: 30px; padding-top: 24px; border-top: 1px solid #353538; }
 .work-body :is(h2, h3):not(.work-title) { margin-bottom: 16px; font-size: 15px; }

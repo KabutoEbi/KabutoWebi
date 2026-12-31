@@ -7,7 +7,6 @@ import { siteName, siteDescription } from "./site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  icons: { icon: "/images/icon.png" },
   metadataBase: new URL("https://kabutowebi.vercel.app/"),
 
   title: siteName,
