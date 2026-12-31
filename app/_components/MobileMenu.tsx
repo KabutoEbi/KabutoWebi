@@ -8,12 +8,14 @@ export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="sm:hidden">
+    <div className="md:hidden" onKeyDown={event => {
+      if (event.key === "Escape") setIsOpen(false);
+    }}>
       <button
         aria-controls="mobile-menu"
         aria-expanded={isOpen}
         aria-label={isOpen ? "メニューを閉じる" : "メニューを開く"}
-        className="grid size-10 place-items-center text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="mobile-toggle"
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
@@ -39,12 +41,12 @@ export default function MobileMenu() {
       {isOpen && (
         <nav
           aria-label="スマートフォン用メニュー"
-          className="absolute inset-x-0 top-full z-20 grid gap-1 border-t border-white/20 bg-[#101829] py-3"
+          className="mobile-nav"
           id="mobile-menu"
         >
           {navigationItems.map(({ href, label }) => (
             <Link
-              className="px-3 py-2.5 text-center text-base font-bold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+              className="mobile-link"
               href={href}
               key={href}
               onClick={() => setIsOpen(false)}

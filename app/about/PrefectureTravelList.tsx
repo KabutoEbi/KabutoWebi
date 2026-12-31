@@ -19,7 +19,7 @@ export default function PrefectureTravelList({ visited }: { visited: readonly st
           className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[6rem_minmax(0,1fr)]"
           key={region.name}
         >
-          <h3 className="text-sm font-extrabold text-navy-950 sm:text-base">
+          <h3 className="text-sm font-extrabold text-zinc-200 sm:text-base">
             {region.name}
           </h3>
           <ul className="flex flex-wrap gap-1.5">
@@ -28,8 +28,8 @@ export default function PrefectureTravelList({ visited }: { visited: readonly st
 
               return (
                 <li
-                  className={`shrink-0 px-2.5 py-1.5 text-sm font-semibold ${
-                    isVisited ? "bg-navy-900 text-white" : "bg-white text-slate-500"
+                  className={`shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-semibold ${
+                    isVisited ? "bg-lime-300 text-black" : "bg-zinc-900 text-zinc-400"
                   }`}
                   key={prefecture}
                 >

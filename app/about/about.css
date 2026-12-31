@@ -1,0 +1,62 @@
+.profile-cover {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+.profile-header .section-label { color: var(--accent); margin-bottom: 12px; }
+.profile-bio { line-height: 2.1; margin-top: 28px; font-size: 15px; color: #c1c1c6; }
+.portrait { width: min(88%, 330px); justify-self: center; height: auto; }
+.profile-content {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
+  gap: clamp(44px, 6vw, 84px);
+  padding-top: 55px;
+}
+.profile-content h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 22px; }
+.profile-contact {
+  position: relative;
+  grid-column: 1 / -1;
+  padding: 24px 58px;
+  text-align: center;
+  background: var(--panel);
+  border-radius: 16px;
+  scroll-margin-top: 20px;
+}
+.profile-contact h2 { font-size: 12px; font-weight: 500; letter-spacing: .06em; margin-bottom: 8px; color: var(--muted); }
+.profile-contact > span { display: block; font: 15px var(--mono); overflow-wrap: anywhere; }
+.copy-email {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #424242;
+  border-radius: 12px;
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+}
+.copy-email:hover { background: #333; }
+.bike-photo { border-radius: 14px; width: 100%; height: auto; }
+.riding-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding-block: 22px; text-align: center; }
+.riding-stats dt { color: var(--muted); font-size: 12px; }
+.riding-stats dd { margin-top: 5px; font-size: clamp(16px, 2vw, 25px); letter-spacing: -.04em; font-weight: 600; }
+.travel-record { grid-column: 1 / -1; }
+.travel-record strong { margin-left: 8px; color: var(--accent); }
+@media(min-width: 1060px) {
+  .travel-record > div { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px 28px; }
+}
+@media(max-width: 800px) {
+  .profile-content { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width: 680px) {
+  .profile-cover { display: flex; flex-direction: column-reverse; align-items: start; gap: 24px; }
+  .portrait { width: 150px; }
+  .profile-bio { font-size: 14px; }
+  .profile-content { padding-top: 32px; }
+}
+@media(max-width: 460px) {
+  .profile-contact { padding: 18px 12px; }
+  .copy-email { position: static; transform: none; margin: 12px auto 0; }
+}

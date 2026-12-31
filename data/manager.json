@@ -11,9 +11,9 @@
     { "label": "Unity", "value": "ある程度" },
     { "label": "React", "value": "ある程度" },
     { "label": "Flutter", "value": "ある程度" },
-    { "label": "Git", "value": "基本的な操作" },
-    { "label": "AtCoder", "value": "茶" },
-    { "label": "Japanese", "value": "ぎりぎり" }
+    { "label": "Firebase", "value": "ある程度" },
+    { "label": "Git/GitHub", "value": "基本的な操作" },
+    { "label": "AtCoder", "value": "茶" }
   ],
   "bikeSpecs": [
     { "label": "メーカー", "value": "LOUIS GARNEAU" },

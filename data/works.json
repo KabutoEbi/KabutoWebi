@@ -1,202 +1,174 @@
 {
-  "works": {
-    "main": [
-      {
-        "title": "KabutoWebi",
-        "position": "GK",
-        "category": "site",
-        "description": "このサイトです．",
-        "technologies": ["TypeScript", "Next.js"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/KabutoWebi", "isExternal": true }]
-      },
-      {
-        "title": "Procon37_Kyogi",
-        "position": "DF",
-        "category": "other",
-        "description": "第37回プロコン(香川)競技部門のソースコードです．",
-        "technologies": ["C++", "Python"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Procon37_Kyogi", "isExternal": true }]
-      },
-      {
-        "title": "REIZIN",
-        "position": "DF",
-        "category": "game",
-        "description": "ホラーゲームと格ゲーを組み合わせたゲームです．",
-        "technologies": ["Unity", "Blender"],
-        "isInDevelopment": true,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/REIZIN", "isExternal": true }]
-      },
-      {
-        "title": "RideLogApp",
-        "position": "DF",
-        "category": "app",
-        "description": "自転車の走行距離，走行時間を記録するアプリです．クローズドテストで公開を断念．",
-        "technologies": ["Flutter"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/RideLogApp", "isExternal": true }]
-      },
-      {
-        "title": "IllI",
-        "position": "DF",
-        "category": "other",
-        "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
-        "technologies": ["C"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/IllI","isExternal": true }]
-      },
-      {
-        "title": "Watson",
-        "position": "MF",
-        "category": "app",
-        "description": "対話型AIを作ってみた．既存のLLMを使うのはあまり面白くなかったので，LLM自作してみたい．",
-        "technologies": ["HTML/CSS", "Python", "Ollama"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Watson", "isExternal": true }]
-      },
-      {
-        "title": "Body Balancer",
-        "position": "MF",
-        "category": "hardware",
-        "description": "座るだけで体の姿勢状態を測定する座布団型デバイスです．",
-        "technologies": ["JetsonNano", "Raspberry Pi", "Python"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "資料", "url": "https://drive.google.com/file/d/1qRbASGgWBVy6I860xdmvNxihezG-eAx7/view", "isExternal": true }]
-      },
-      {
-        "title": "Slay the Rust: 錆斬",
-        "position": "MF",
-        "category": "game",
-        "description": "江戸の街で武士たちが斬り合うゲームです．",
-        "technologies": ["Unity", "C#", "Blender"],
-        "isInDevelopment": true,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/sabizan", "isExternal": true }]
-      },
-      {
-        "title": "賽の河原の石積み",
-        "position": "FW",
-        "category": "game",
-        "description": "自作ゲームです．仏教徒の人はプレイしない方がいいかもしれません．",
-        "technologies": ["Unity", "C#"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }, { "label": "遊ぶ", "url": "/unity", "isExternal": false }]
-      },
-      {
-        "title": "ぷらなび.pig",
-        "position": "FW",
-        "category": "hardware",
-        "description": "貯金箱×塗り絵×メダルゲームを組み合わせた目標達成ツールです．",
-        "technologies": ["Arduino"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "コンテストサイト", "url": "https://protopedia.net/prototype/6398", "isExternal": true }]
-      },
-      {
-        "title": "2進数時計",
-        "position": "FW",
-        "category": "hardware",
-        "description": "現在時刻を2進数で表示する時計です．時刻を読み終わったときには次のLEDが点灯してるでしょう．",
-        "technologies": ["Arduino", "Python"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/BinaryClock", "isExternal": true },
-          { "label": "Qiita", "url": "https://qiita.com/KabutoEbi/items/16753cae7f433e0ec461", "isExternal": true }]
-      }
-    ],
-    "sub": [
-      {
-        "title": "miniSNS",
-        "shirtNumber": 12,
-        "position": "GK",
-        "category": "app",
-        "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
-        "technologies": ["Flutter", "Firebase"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }]
-      },
-      {
-        "title": "vsG",
-        "shirtNumber": 13,
-        "position": "GK",
-        "category": "game",
-        "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．",
-        "technologies": ["Unity", "C#"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/vsG", "isExternal": true }]
-      },
-      {
-        "title": "diary-app",
-        "shirtNumber": 23,
-        "position": "GK",
-        "category": "site",
-        "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
-        "technologies": ["React", "Firebase"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/diary-app", "isExternal": true }]
-      },
-      {
-        "title": "自動販売機",
-        "position": "DF",
-        "category": "hardware",
-        "description": "簡易的な自動販売機です．ボタンを押すとチロルチョコが出てきます．",
-        "technologies": ["Arduino"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "YouTube", "url": "https://youtube.com/shorts/h0v0p4pKwqg?si=ggFtV9GUNWpKf2Uu", "isExternal": true }]
-      },
-      {
-        "title": "Mope",
-        "position": "DF",
-        "category": "app",
-        "description": "秘匿性の高いDM専用アプリです．設計段階で悩み中です．",
-        "technologies": ["Flutter"],
-        "isInDevelopment": true,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Mope","isExternal": true }]
-      },
-      {
-        "title": "Himite",
-        "position": "DF",
-        "category": "app",
-        "description": "気軽に遊びや外食の募集を行える募集特化型のSNSです．",
-        "technologies": ["Flutter"],
-        "isInDevelopment": true,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Himite","isExternal": true }]
-      },
-      {
-        "title": "EBIBLIO",
-        "position": "MF",
-        "category": "site",
-        "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
-        "technologies": ["JavaScript"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/EBIBLIO.git","isExternal": true },
-          { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
-      },
-      {
-        "title": "git-kusa",
-        "position": "MF",
-        "category": "app",
-        "description": "自分のMac専用のGitHubの草を表示するウィジェットです．",
-        "technologies": ["Swift"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/git-kusa", "isExternal": true }]
-      },
-      {
-        "title": "遠回しに伝える",
-        "position": "FW",
-        "category": "other",
-        "description": "LINEスタンプ",
-        "technologies": ["ibisPaint"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "LINE Store", "url": "https://store.line.me/stickershop/product/30147548/ja", "isExternal": true }]
-      },
-      {
-        "title": "veryfunny",
-        "position": "FW",
-        "category": "other",
-        "description": "とてもおもしろい",
-        "technologies": ["洒落た言葉遣い"],
-        "isInDevelopment": false,
-        "urls": [{ "label": "気になる？", "url": "/veryfunny", "isExternal": false }]
-      }
-    ]
-  }
+  "works": [
+    {
+      "title": "KabutoWebi",
+      "category": "site",
+      "description": "このサイトです．",
+      "technologies": ["TypeScript", "Next.js"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/KabutoWebi", "isExternal": true }]
+    },
+    {
+      "title": "Procon37_Kyogi",
+      "category": "other",
+      "description": "第37回プロコン(香川)競技部門のソースコードです．",
+      "technologies": ["C++", "Python"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Procon37_Kyogi", "isExternal": true }]
+    },
+    {
+      "title": "REIZIN",
+      "category": "game",
+      "description": "ホラーゲームと格ゲーを組み合わせたゲームです．",
+      "technologies": ["Unity", "Blender"],
+      "isInDevelopment": true,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/REIZIN", "isExternal": true }]
+    },
+    {
+      "title": "RideLogApp",
+      "category": "app",
+      "description": "自転車の走行距離，走行時間を記録するアプリです．クローズドテストで公開を断念．",
+      "technologies": ["Flutter"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/RideLogApp", "isExternal": true }]
+    },
+    {
+      "title": "IllI",
+      "category": "other",
+      "description": "Brainfuckを参考にした”iIl!|[]1”だけで記述する自作言語です．読み方は「イリー」．",
+      "technologies": ["C"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/IllI","isExternal": true }]
+    },
+    {
+      "title": "Watson",
+      "category": "app",
+      "description": "対話型AIを作ってみた．既存のLLMを使うのはあまり面白くなかったので，LLM自作してみたい．",
+      "technologies": ["HTML/CSS", "Python", "Ollama"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Watson", "isExternal": true }]
+    },
+    {
+      "title": "Body Balancer",
+      "category": "hardware",
+      "description": "座るだけで体の姿勢状態を測定する座布団型デバイスです．",
+      "technologies": ["JetsonNano", "Raspberry Pi", "Python"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "資料", "url": "https://drive.google.com/file/d/1qRbASGgWBVy6I860xdmvNxihezG-eAx7/view", "isExternal": true }]
+    },
+    {
+      "title": "Slay the Rust: 錆斬",
+      "category": "game",
+      "description": "江戸の街で武士たちが斬り合うゲームです．",
+      "technologies": ["Unity", "C#", "Blender"],
+      "isInDevelopment": true,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/sabizan", "isExternal": true }]
+    },
+    {
+      "title": "賽の河原の石積み",
+      "category": "game",
+      "description": "自作ゲームです．仏教徒の人はプレイしない方がいいかもしれません．",
+      "technologies": ["Unity", "C#"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }, { "label": "遊ぶ", "url": "/unity", "isExternal": false }]
+    },
+    {
+      "title": "ぷらなび.pig",
+      "category": "hardware",
+      "description": "貯金箱×塗り絵×メダルゲームを組み合わせた目標達成ツールです．",
+      "technologies": ["Arduino"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "コンテストサイト", "url": "https://protopedia.net/prototype/6398", "isExternal": true }]
+    },
+    {
+      "title": "2進数時計",
+      "category": "hardware",
+      "description": "現在時刻を2進数で表示する時計です．時刻を読み終わったときには次のLEDが点灯してるでしょう．",
+      "technologies": ["Arduino", "Python"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/BinaryClock", "isExternal": true },
+      { "label": "Qiita", "url": "https://qiita.com/KabutoEbi/items/16753cae7f433e0ec461", "isExternal": true }]
+    },
+    {
+      "title": "miniSNS",
+      "category": "app",
+      "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
+      "technologies": ["Flutter", "Firebase"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }]
+    },
+    {
+      "title": "vsG",
+      "category": "game",
+      "description": "オープンキャンパス用に作ったゴキブリを潰すゲームです．",
+      "technologies": ["Unity", "C#"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/vsG", "isExternal": true }]
+    },
+    {
+      "title": "diary-app",
+      "category": "site",
+      "description": "1日に一言だけ日記をつけるサイトです．多分まだバグいっぱいあります．",
+      "technologies": ["React", "Firebase"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/diary-app", "isExternal": true }]
+    },
+    {
+      "title": "自動販売機",
+      "category": "hardware",
+      "description": "簡易的な自動販売機です．ボタンを押すとチロルチョコが出てきます．",
+      "technologies": ["Arduino"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "YouTube", "url": "https://youtube.com/shorts/h0v0p4pKwqg?si=ggFtV9GUNWpKf2Uu", "isExternal": true }]
+    },
+    {
+      "title": "Mope",
+      "category": "app",
+      "description": "秘匿性の高いDM専用アプリです．設計段階で悩み中です．",
+      "technologies": ["Flutter"],
+      "isInDevelopment": true,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Mope","isExternal": true }]
+    },
+    {
+      "title": "Himite",
+      "category": "app",
+      "description": "気軽に遊びや外食の募集を行える募集特化型のSNSです．",
+      "technologies": ["Flutter"],
+      "isInDevelopment": true,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/Himite","isExternal": true }]
+    },
+    {
+      "title": "EBIBLIO",
+      "category": "site",
+      "description": "自分専用の読書管理サイトです．個人的に数字を見て満足する用です．",
+      "technologies": ["JavaScript"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/EBIBLIO.git","isExternal": true },
+      { "label": "サイトへ", "url": "https://pbdb-one.vercel.app/", "isExternal": true }]
+    },
+    {
+      "title": "git-kusa",
+      "category": "app",
+      "description": "自分のMac専用のGitHubの草を表示するウィジェットです．",
+      "technologies": ["Swift"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/git-kusa", "isExternal": true }]
+    },
+    {
+      "title": "遠回しに伝える",
+      "category": "other",
+      "description": "LINEスタンプ",
+      "technologies": ["ibisPaint"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "LINE Store", "url": "https://store.line.me/stickershop/product/30147548/ja", "isExternal": true }]
+    },
+    {
+      "title": "veryfunny",
+      "category": "other",
+      "description": "とてもおもしろい",
+      "technologies": ["洒落た言葉遣い"],
+      "isInDevelopment": false,
+      "urls": [{ "label": "気になる？", "url": "/veryfunny", "isExternal": false }]
+    }
+  ]
 }

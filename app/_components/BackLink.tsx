@@ -3,9 +3,9 @@ import Link from "next/link";
 export default function BackLink() {
   return (
     <Link
-      aria-label="選手一覧に戻る"
-      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-navy-300 bg-navy-50 text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
-      href="/players"
+      aria-label="制作物一覧に戻る"
+      className="back-link"
+      href="/works"
     >
       <svg className="size-7" aria-hidden="true" fill="none" viewBox="0 0 24 24">
         <path

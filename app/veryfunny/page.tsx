@@ -6,11 +6,11 @@ export default function VeryFunnyPage() {
     <main className="mx-auto max-w-3xl px-4 py-9 sm:px-8 sm:py-14">
       <div className="flex items-center gap-4">
         <BackLink />
-        <h1 className="text-3xl font-black tracking-tight">veryfunny</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">veryfunny</h1>
       </div>
-      <ul className="mt-8 grid gap-3 border-t-4 border-navy-500 bg-white py-5 pr-4 pl-9 leading-7 ring-1 ring-slate-200 marker:text-navy-600 sm:py-6 sm:pr-6 sm:pl-11">
+      <ul className="mt-8 divide-y divide-zinc-800 border-y border-zinc-800 leading-7">
         {veryFunnyData.jokes.map((joke) => (
-          <li key={joke}>{joke}</li>
+          <li className="py-4" key={joke}>{joke}</li>
         ))}
       </ul>
     </main>
