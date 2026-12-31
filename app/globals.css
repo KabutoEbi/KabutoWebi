@@ -144,7 +144,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.045em; line-height: 1.18; }
   background: #1b1b1e;
   border-color: var(--accent);
 }
-.work-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.work-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.work-number { font: 600 13px var(--mono); color: var(--accent); }
 .work-status { color: var(--accent); font-size: 12px; }
 .work-meta .arrow { margin-left: auto; flex-shrink: 0; }
 .work-card a:hover .arrow, .work-card:target h2 { color: var(--accent); }
@@ -184,16 +185,28 @@ html:has(.work-dialog[open]) { overflow: hidden; }
 }
 .work-close:hover { color: black; background: var(--accent); }
 .work-detail { max-width: 880px; padding-block: clamp(36px, 5vw, 76px) 100px; }
-.work-back { display: inline-flex; align-items: center; gap: 10px; padding-block: 10px; color: var(--muted); font-size: 14px; }
+.work-back { display: inline-flex; align-items: center; gap: 10px; padding-block: 10px; color: var(--muted); font-size: 13px; }
 .work-back .arrow { transform: rotate(180deg); }
 .work-back:hover { color: var(--accent); }
 .work-detail article { margin-top: 32px; }
-.work-body { padding: clamp(24px, 5vw, 60px); }
+.work-body { padding: clamp(24px, 5vw, 60px); font-size: 14px; }
+.work-body .work-meta, .work-body .work-number { font-size: 12px; }
+.work-body .work-status { font-size: 11px; }
 .work-dialog .work-meta { padding-right: 48px; min-height: 28px; }
-.work-title { margin-block: 20px; font-size: clamp(32px, 5vw, 68px); letter-spacing: -.055em; }
+.work-title { margin-block: 20px; font-size: clamp(22px, 3vw, 36px); letter-spacing: -.055em; }
+.work-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: min(100%, 80dvh);
+  margin: 24px auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.work-image img { object-fit: contain; object-position: center; }
 .work-description { color: #d0d0d4; line-height: 2; white-space: pre-line; }
 .work-body section { margin-top: 30px; padding-top: 24px; border-top: 1px solid #353538; }
-.work-body :is(h2, h3):not(.work-title) { margin-bottom: 16px; font-size: 17px; }
+.work-body :is(h2, h3):not(.work-title) { margin-bottom: 16px; font-size: 15px; }
+.work-body .tech-list, .work-links { font-size: 13px; }
 .work-body .tech-list li { padding: 8px 14px; background: #222225; border-radius: 8px; }
 .work-body .tech-list svg { width: 19px; height: 19px; }
 .work-links a {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Arrow from "../../_components/Arrow";
 import type { Work } from "../types";
@@ -12,6 +13,16 @@ export default function WorkDetail({ work, modal = false }: { work: Work; modal?
     <article className="work-body">
       <WorkMeta work={work} />
       <Title className="work-title" id="work-title">{work.title}</Title>
+      {work.image && (
+        <div className="work-image">
+          <Image
+            src={work.image}
+            alt={`${work.title}の画像`}
+            fill
+            sizes="(max-width: 960px) 86vw, 800px"
+          />
+        </div>
+      )}
       <p className="work-description">{work.description}</p>
       {work.technologies.length > 0 && (
         <section>
