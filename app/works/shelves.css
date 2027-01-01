@@ -264,8 +264,9 @@ html:has(.work-dialog[open]) { overflow: hidden; }
 }
 .book-page .tech-list li { gap: .55em; }
 .book-page .tech-list svg { width: 1.25em; height: 1.25em; }
-.work-links a {
+.work-links :is(a, button) {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: .25em;
@@ -275,6 +276,41 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.work-links a:is(:hover, :focus-visible) { color: #a12e21; outline-color: currentColor; }
+.work-links :is(a, button):is(:hover, :focus-visible) { color: #a12e21; outline-color: currentColor; }
 .work-links a[target="_blank"] .arrow { transform: rotate(-45deg); }
 .work-links .arrow { flex: none; width: 1.2em; height: auto; }
+
+.book-page.joke-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-block: 2.5cqw 1cqw;
+}
+.joke-page .work-title { margin: 0; }
+.joke-page span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #775128;
+}
+.joke-page ul {
+  overflow-y: auto;
+  display: grid;
+  grid-auto-rows: 1fr;
+  line-height: 1.45;
+}
+.joke-page li {
+  display: grid;
+  align-content: center;
+  padding-block: .2em;
+}
+.joke-page li + li { border-top: 1px solid #bcad8f; }
+.joke-page button {
+  display: flex;
+  align-items: center;
+  gap: .25em;
+  min-height: 40px;
+  font-weight: bold;
+  color: #065c56;
+}
+.joke-page button svg { width: 1.2em; height: auto; }
+.joke-page:last-child button { justify-content: flex-end; }
+.joke-page button:disabled { visibility: hidden; }

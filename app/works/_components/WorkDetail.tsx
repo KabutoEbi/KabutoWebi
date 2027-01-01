@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Arrow from "../../_components/Arrow";
 import type { Work } from "../types";
 import Technologies from "./Technologies";
+import VeryFunnyPages from "./VeryFunnyPages";
 import WorkMeta from "./WorkMeta";
 
 // Lay out the full description at the actual page width, including Japanese line breaks.
@@ -38,7 +39,23 @@ function findPageBreak(column: HTMLElement, description: string) {
   return end;
 }
 
-export default function WorkDetail({ work, modal = false }: { work: Work; modal?: boolean }) {
+type Props = { work: Work; modal?: boolean };
+
+export default function WorkDetail({ work, modal = false }: Props) {
+  const [spread, setSpread] = useState(0);
+
+  return (
+    <article className="work-body" data-category={work.category}>
+      {spread === 0 ? (
+        <WorkOverview work={work} modal={modal} onRead={() => setSpread(1)} />
+      ) : (
+        <VeryFunnyPages title={work.title} modal={modal} spread={spread} onTurn={setSpread} />
+      )}
+    </article>
+  );
+}
+
+function WorkOverview({ work, modal, onRead }: Props & { onRead: () => void }) {
   const Title = modal ? "h2" : "h1";
   const Heading = modal ? "h3" : "h2";
 
@@ -55,7 +72,7 @@ export default function WorkDetail({ work, modal = false }: { work: Work; modal?
   }, [work.description]);
 
   return (
-    <article className="work-body" data-category={work.category}>
+    <>
       <div className="book-page">
         <WorkMeta work={work} />
         <Title className="work-title" id="work-title">{work.title}</Title>
@@ -83,6 +100,10 @@ export default function WorkDetail({ work, modal = false }: { work: Work; modal?
                   <a key={link.url} href={link.url} rel="noopener noreferrer" target="_blank">
                     {link.label || "リンク"} <Arrow />
                   </a>
+                ) : link.url === "/veryfunny" ? (
+                  <button key={link.url} type="button" onClick={onRead}>
+                    {link.label} <Arrow />
+                  </button>
                 ) : (
                   <Link key={link.url} href={link.url}>{link.label || "ページへ"} <Arrow /></Link>
                 )
@@ -91,6 +112,6 @@ export default function WorkDetail({ work, modal = false }: { work: Work; modal?
           </section>
         )}
       </div>
-    </article>
+    </>
   );
 }
