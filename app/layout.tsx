@@ -32,9 +32,9 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html className="overscroll-y-none" lang="ja">
-      <body className="m-0 flex min-h-screen flex-col overscroll-y-none">
+      <body className="m-0 flex min-h-dvh flex-col overscroll-y-none">
         <Header />
-        <div className="flex-1">{children}</div>
+        <div className="site-content flex-1">{children}</div>
         <Footer />
         <Analytics />
       </body>
