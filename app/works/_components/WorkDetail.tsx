@@ -42,20 +42,20 @@ function findPageBreak(column: HTMLElement, description: string) {
 type Props = { work: Work; modal?: boolean };
 
 export default function WorkDetail({ work, modal = false }: Props) {
-  const [spread, setSpread] = useState(0);
+  const overview = <WorkOverview work={work} modal={modal} />;
 
   return (
     <article className="work-body" data-category={work.category}>
-      {spread === 0 ? (
-        <WorkOverview work={work} modal={modal} onRead={() => setSpread(1)} />
+      {work.id === "veryfunny" ? (
+        <VeryFunnyPages title={work.title} modal={modal}>{overview}</VeryFunnyPages>
       ) : (
-        <VeryFunnyPages title={work.title} modal={modal} spread={spread} onTurn={setSpread} />
+        overview
       )}
     </article>
   );
 }
 
-function WorkOverview({ work, modal, onRead }: Props & { onRead: () => void }) {
+function WorkOverview({ work, modal }: Props) {
   const Title = modal ? "h2" : "h1";
   const Heading = modal ? "h3" : "h2";
 
@@ -95,19 +95,18 @@ function WorkOverview({ work, modal, onRead }: Props & { onRead: () => void }) {
           <section>
             <Heading>関連リンク</Heading>
             <div className="work-links">
-              {work.urls.map(link =>
-                link.isExternal ? (
-                  <a key={link.url} href={link.url} rel="noopener noreferrer" target="_blank">
-                    {link.label || "リンク"} <Arrow />
-                  </a>
-                ) : link.url === "/veryfunny" ? (
-                  <button key={link.url} type="button" onClick={onRead}>
-                    {link.label} <Arrow />
-                  </button>
-                ) : (
-                  <Link key={link.url} href={link.url}>{link.label || "ページへ"} <Arrow /></Link>
-                )
-              )}
+              {work.urls.map(link => (
+                <div key={link.url}>
+                  {link.isExternal ? (
+                    <a href={link.url} rel="noopener noreferrer" target="_blank">
+                      {link.label || "リンク"} <Arrow />
+                    </a>
+                  ) : (
+                    <Link href={link.url}>{link.label || "ページへ"} <Arrow /></Link>
+                  )}
+                  {link.note && <small>{link.note}</small>}
+                </div>
+              ))}
             </div>
           </section>
         )}

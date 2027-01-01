@@ -1,21 +1,20 @@
-import BackLink from "../_components/BackLink";
+import Link from "next/link";
+import Arrow from "../_components/Arrow";
 
 export default function UnityPage() {
   return (
-    <main className="mx-auto max-w-5xl px-3 py-8 sm:px-8 sm:py-14">
-      <div className="flex items-center gap-4">
-        <BackLink />
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          賽の河原の石積み
-        </h1>
-      </div>
+    <main className="unity-player flex h-dvh flex-col items-center justify-center gap-4 bg-black pb-2">
       <iframe
         allow="fullscreen"
         allowFullScreen
-        className="mx-auto mt-6 block aspect-[8/5] w-full max-w-4xl rounded-xl bg-[#231f20] sm:mt-8"
+        className="h-[min(62.5vw,600px)] min-h-0 w-full max-w-[960px]"
         src="/unity-build/index.html"
         title="賽の河原の石積み"
       />
+      <Link className="back-to-street shrink-0" href="/works">
+        <Arrow />
+        Worksへ戻る
+      </Link>
     </main>
   );
 }

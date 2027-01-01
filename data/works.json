@@ -88,7 +88,10 @@
       "description": "自作ゲームです．仏教徒の人はプレイしない方がいいかもしれません．",
       "technologies": ["Unity", "C#"],
       "isInDevelopment": false,
-      "urls": [{ "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true }, { "label": "遊ぶ", "url": "/unity", "isExternal": false }]
+      "urls": [
+        { "label": "GitHub", "url": "https://github.com/KabutoEbi/miniSNS", "isExternal": true },
+        { "label": "遊ぶ", "url": "/unity", "isExternal": false, "note": "※パソコンでのみ遊べます。" }
+      ]
     },
     {
       "number": "12",
@@ -198,7 +201,7 @@
       "description": "とてもおもしろい",
       "technologies": ["洒落た言葉遣い"],
       "isInDevelopment": false,
-      "urls": [{ "label": "気になる？", "url": "/veryfunny", "isExternal": false }]
+      "urls": []
     }
   ]
 }

@@ -41,10 +41,11 @@ button { cursor: pointer; }
 .footer-inner { padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); }
 .footer-inner small { font-size: 13px; }
 
-/* Street and shop door */
-body:has(.site-content > .scene) > :is(.site-header, .footer-inner) {
+body:has(.site-content > :is(.scene, .unity-player)) > :is(.site-header, .footer-inner) {
   display: none;
 }
+
+/* Street and shop door */
 .site-content:has(> .scene) {
   display: grid;
   place-items: center;
@@ -187,6 +188,7 @@ body:has(.site-content > .scene) > :is(.site-header, .footer-inner) {
 .back-to-street .arrow { transform: rotate(180deg); width: 1.2em; height: auto; }
 .back-to-street:is(:hover, :focus-visible) { background: #e2fa47; }
 .back-to-street:active { transform: translateY(.15em); box-shadow: 0 .05em black; }
+.unity-player .back-to-street { font-size: clamp(14px, 2.25dvh, 24px); }
 
 /* Clothes */
 .clothes { container-type: inline-size; }

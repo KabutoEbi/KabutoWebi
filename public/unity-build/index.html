@@ -2,45 +2,42 @@
 <html lang="ja">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Unity WebGL Player | StackStones</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <style>
         html,
         body {
-            background: #231f20;
+            background: #000;
             height: 100%;
             margin: 0;
             overflow: hidden;
             width: 100%;
         }
 
+        body {
+            color: #fff;
+            display: grid;
+            font-family: sans-serif;
+            place-items: center;
+            text-align: center;
+        }
+
+        #mobile-notice {
+            line-height: 1.8;
+            padding: 0 1rem;
+        }
+
         #unity-container {
-            left: 50%;
-            position: fixed;
-            top: 50%;
-            transform: translate(-50%, -50%);
+            position: relative;
         }
 
         #unity-canvas {
-            background: #231f20;
-            display: block;
-        }
-
-        #unity-container:not(.unity-mobile) #unity-canvas {
             aspect-ratio: 8 / 5;
+            background: #000;
+            display: block;
             height: auto;
-            max-width: 100vw;
-            width: 960px;
-        }
-
-        #unity-container.unity-mobile {
-            inset: 0;
-            transform: none;
-        }
-
-        #unity-container.unity-mobile #unity-canvas {
-            height: 100%;
-            width: 100%;
+            width: min(960px, 100vw, 160dvh);
         }
 
         #unity-loading-bar {
@@ -112,7 +109,10 @@
     </style>
 </head>
 <body>
-    <div id="unity-container">
+    <div id="mobile-notice" hidden>
+        <p>このゲームはパソコン専用です。<br>パソコンからアクセスしてください。</p>
+    </div>
+    <div id="unity-container" hidden>
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
         <div id="unity-loading-bar">
             <img src="TemplateData/unity-logo-dark.png" alt="Unity">
@@ -123,7 +123,6 @@
         <div id="unity-warning"></div>
     </div>
     <script>
-        const container = document.querySelector("#unity-container");
         const canvas = document.querySelector("#unity-canvas");
         const loadingBar = document.querySelector("#unity-loading-bar");
         const progressBarFull = document.querySelector("#unity-progress-bar-full");
@@ -147,6 +146,8 @@
 
         const buildUrl = "Build";
         const config = {
+            // Keep the game's controls at the original 960 × 600 resolution on small windows.
+            matchWebGLToCanvasSize: false,
             dataUrl: buildUrl + "/stackstones.data",
             frameworkUrl: buildUrl + "/stackstones.framework.js",
             codeUrl: buildUrl + "/stackstones.wasm",
@@ -157,25 +158,25 @@
             showBanner: unityShowBanner,
         };
 
-        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-            const meta = document.createElement("meta");
-            meta.name = "viewport";
-            meta.content = "width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes";
-            document.head.appendChild(meta);
-            container.classList.add("unity-mobile");
-        }
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+            || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-        loadingBar.classList.add("is-visible");
-        const loader = document.createElement("script");
-        loader.src = buildUrl + "/stackstones.loader.js";
-        loader.onload = () => {
-            createUnityInstance(canvas, config, (progress) => {
-                progressBarFull.style.width = 100 * progress + "%";
-            }).then(() => {
-                loadingBar.classList.remove("is-visible");
-            }).catch((message) => alert(message));
-        };
-        document.body.appendChild(loader);
+        if (isMobile) {
+            document.querySelector("#mobile-notice").hidden = false;
+        } else {
+            document.querySelector("#unity-container").hidden = false;
+            loadingBar.classList.add("is-visible");
+            const loader = document.createElement("script");
+            loader.src = buildUrl + "/stackstones.loader.js";
+            loader.onload = () => {
+                createUnityInstance(canvas, config, (progress) => {
+                    progressBarFull.style.width = 100 * progress + "%";
+                }).then(() => {
+                    loadingBar.classList.remove("is-visible");
+                }).catch((message) => alert(message));
+            };
+            document.body.appendChild(loader);
+        }
     </script>
 </body>
 </html>

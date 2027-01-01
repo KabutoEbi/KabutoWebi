@@ -2,6 +2,7 @@ type WorkLink = {
   label: string;
   url: string;
   isExternal: boolean;
+  note?: string;
 };
 
 export type WorkCategory = "hardware" | "game" | "site" | "app" | "other";
