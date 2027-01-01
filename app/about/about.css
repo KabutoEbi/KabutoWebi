@@ -35,7 +35,7 @@
   justify-content: space-between;
   gap: 12px;
   width: min(100%, 24rem);
-  margin-top: 28px;
+  margin: 24px auto 0;
   padding: 12px 14px 12px 18px;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -55,6 +55,12 @@
   border-radius: 12px;
 }
 .copy-email:hover { color: var(--accent); border-color: var(--accent); }
+
+.profile-awards { margin-top: 12px; }
+.profile-awards > div { padding-block: 14px; }
+.profile-awards > div + div { border-top: 1px solid var(--line); }
+.profile-awards dt { font-weight: 600; }
+.profile-awards dd { margin-top: 4px; font-size: 14px; color: var(--accent); }
 
 .bike-photo { border-radius: 14px; width: 100%; height: auto; }
 .riding-stats {
@@ -109,7 +115,6 @@
   .about-columns { grid-template-columns: minmax(0, 1fr); }
   .about .profile-header h1 { font-size: clamp(36px, 9vw, 64px); }
   .profile-bio { font-size: 14px; margin-top: 18px; }
-  .profile-contact { margin-top: 20px; }
   .about h2 + .about-columns { margin-top: 20px; }
 }
 

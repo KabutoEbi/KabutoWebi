@@ -6,6 +6,12 @@
     "主にFlutterでアプリ開発をしています",
     "時々，電子工作・ゲーム制作・競プロ・Web開発をします"
   ],
+  "awards": [
+    { "label": "DCON2025", "value": "2次書類通過・ポスター発表" },
+    { "label": "ヒーローズ・リーグ2024", "value": "Let's Play Android賞" },
+    { "label": "第36回高専プロコン（松江）", "value": "準決勝 7位" },
+    { "label": "第37回高専プロコン（香川）", "value": "準決勝 8位" }
+  ],
   "techStack": [
     { "label": "C++", "value": "そこそこ" },
     { "label": "Unity", "value": "ある程度" },

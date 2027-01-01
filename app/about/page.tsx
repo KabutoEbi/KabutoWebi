@@ -37,23 +37,33 @@ function InfoTable({ rows, showIcons = false }: { rows: readonly InfoRow[]; show
 export default function AboutPage() {
   return (
     <main className="wrap interior about">
-      <div className="about-columns">
-        <div>
-          <header className="profile-header">
-            <p className="section-label">About</p>
-            <h1>KabutoEbi</h1>
-          </header>
-          <div className="profile-bio">
-            {profileData.profile.map(line => <p key={line}>{line}</p>)}
-          </div>
-          <section id="contact" className="profile-contact">
-            <div>
-              <h2>メールアドレス</h2>
-              <span>{emailAddress}</span>
-            </div>
-            <CopyEmailButton />
-          </section>
+      <header className="profile-header text-center">
+        <p className="section-label">About</p>
+        <h1>KabutoEbi</h1>
+        <div className="profile-bio">
+          {profileData.profile.map(line => <p key={line}>{line}</p>)}
         </div>
+      </header>
+      <section id="contact" className="profile-contact">
+        <div>
+          <h2>メールアドレス</h2>
+          <span>{emailAddress}</span>
+        </div>
+        <CopyEmailButton />
+      </section>
+
+      <div className="about-section about-columns">
+        <section>
+          <h2>Awards</h2>
+          <dl className="profile-awards">
+            {profileData.awards.map(award => (
+              <div key={award.label}>
+                <dt>{award.label}</dt>
+                <dd>{award.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <section>
           <h2>Skill</h2>
