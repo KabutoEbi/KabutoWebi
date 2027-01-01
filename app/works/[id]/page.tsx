@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Arrow from "../../_components/Arrow";
+import "../shelves.css";
+import { TbX } from "react-icons/tb";
 import { siteName } from "../../site";
 import WorkDetail from "../_components/WorkDetail";
 import { getWork, works } from "../projects";
@@ -19,9 +20,9 @@ export default async function WorkPage({ params }: Props) {
   const work = getWork((await params).id);
 
   return (
-    <main className="wrap work-detail">
-      <Link className="work-back" href={`/works#${encodeURIComponent(work.id)}`}>
-        <Arrow /> Worksに戻る
+    <main className="scene work-library work-detail">
+      <Link className="back-to-street work-close" href={`/works#${encodeURIComponent(work.id)}`}>
+        <TbX aria-hidden="true" /> 本を閉じる
       </Link>
       <WorkDetail work={work} />
     </main>

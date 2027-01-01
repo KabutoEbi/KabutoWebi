@@ -1,32 +1,52 @@
+import Image from "next/image";
 import linksData from "../../data/links.json";
 import Arrow from "../_components/Arrow";
+import BackToStreetButton from "../_components/BackToStreetButton";
 
-const products = [
-  "https://suzuri.jp/KabutoEbi/18652970/t-shirt/s/white/embed",
-  "https://suzuri.jp/KabutoEbi/18653084/t-shirt/s/white/embed",
-  "https://suzuri.jp/KabutoEbi/20253981/t-shirt/s/white/embed",
-  "https://suzuri.jp/KabutoEbi/18652970/hoodie/s/white/embed",
-  "https://suzuri.jp/KabutoEbi/18653084/hoodie/s/white/embed",
+const racks = [
+  [
+    { name: "鰤ティッシュ Tシャツ", image: "buri-tissue-t-shirt", path: "18652970/t-shirt" },
+    { name: "The ZEN Tシャツ", image: "the-zen-t-shirt", path: "18653084/t-shirt" },
+    { name: "int Tシャツ", image: "int-t-shirt", path: "20253981/t-shirt" },
+  ],
+  [
+    { name: "鰤ティッシュ パーカー", image: "buri-tissue-hoodie", path: "18652970/hoodie" },
+    { name: "The ZEN パーカー", image: "the-zen-hoodie", path: "18653084/hoodie" },
+  ],
 ];
 
 export default function ClothesPage() {
-  const store = linksData.links.find(link => link.name === "SUZURI");
+  const store = linksData.links.find(link => link.name === "SUZURI")?.url ?? "https://suzuri.jp/KabutoEbi";
 
   return (
-    <main className="wrap interior clothes">
-      <header className="clothes-heading">
-        <h1>Clothes</h1>
-        {store && (
-          <a href={store.url} target="_blank" rel="noopener noreferrer">
-            SUZURIで見る <Arrow />
-          </a>
-        )}
-      </header>
-      <div className="products">
-        {products.map((src, index) => (
-          <iframe key={src} title={`SUZURIの商品 ${index + 1}`} height="162" width="375" src={src} />
-        ))}
-      </div>
+    <main className="scene clothes">
+      <h1 className="sr-only">Clothes</h1>
+      <Image src="/background/bg-clothes.png" alt="" width={900} height={1600} unoptimized loading="eager" />
+      {racks.map(products => (
+        <div className="clothes-rack" key={products[0].path}>
+          {products.map(({ name, image, path }) => (
+            <a key={path} href={`${store}/${path}/s/white`} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 -34 270 130" stroke="black" strokeLinecap="round">
+                <path d="M115 0a20 20 0 1 1 20 20v16" fill="none" strokeWidth="12" />
+                <path d="M115 0a20 20 0 1 1 20 20v16" fill="none" stroke="#ccc" strokeWidth="6" />
+                <path
+                  d="M124 32Q135 24 146 32L200 74Q207 80 200 91H70Q63 80 70 74Z"
+                  fill="#d89324"
+                  strokeWidth="6"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <Image src={`/clothes/${image}.png`} alt={name} width={1024} height={1024} sizes="min(30vw, 17dvh, 270px)" />
+            </a>
+          ))}
+        </div>
+      ))}
+      <nav className="clothes-links">
+        <BackToStreetButton />
+        <a href={store} className="back-to-street" target="_blank" rel="noopener noreferrer">
+          SUZURIで見る <Arrow />
+        </a>
+      </nav>
     </main>
   );
 }

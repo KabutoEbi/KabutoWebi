@@ -1,10 +1,11 @@
 import { withWorkImage, works } from "./projects";
 import WorkList from "./_components/WorkList";
+import "./shelves.css";
 
 export default function WorksPage() {
   return (
-    <main className="wrap interior">
-      <h1>Works</h1>
+    <main className="scene work-library">
+      <h1 className="sr-only">Works</h1>
       <WorkList works={works.map(withWorkImage)} />
     </main>
   );

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import StreetSky from "./_components/StreetSky";
-import iconImage from "../public/images/icon.png";
 import { destinations } from "./_components/navigation";
 
 export default function Home() {
@@ -22,7 +21,6 @@ export default function Home() {
           <Link key={href} href={href} className="building" aria-label={label} />
         ))}
       </nav>
-      <Image className="home-icon" src={iconImage} alt="" width={110} />
       <small className="home-copyright">&copy; {new Date().getFullYear()} KabutoEbi</small>
     </main>
   );

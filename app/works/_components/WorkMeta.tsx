@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { Work, WorkCategory } from "../types";
 
 export const categoryLabels: Readonly<Record<WorkCategory, string>> = {
@@ -9,12 +8,11 @@ export const categoryLabels: Readonly<Record<WorkCategory, string>> = {
   other: "その他",
 };
 
-export default function WorkMeta({ work, children }: { work: Work; children?: ReactNode }) {
+export default function WorkMeta({ work }: { work: Work }) {
   return (
     <div className="work-meta">
       <span>{categoryLabels[work.category]}</span>
       {work.isInDevelopment && <span className="work-status">開発中</span>}
-      {children}
     </div>
   );
 }

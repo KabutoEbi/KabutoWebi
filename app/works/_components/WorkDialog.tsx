@@ -27,17 +27,14 @@ export default function WorkDialog({ children }: { children: ReactNode }) {
         if (event.target === event.currentTarget) router.back();
       }}
     >
-      <div className="work-dialog-content">
-        <button
-          className="work-close"
-          type="button"
-          aria-label="詳細を閉じる"
-          onClick={() => router.back()}
-        >
-          <TbX aria-hidden="true" />
-        </button>
-        {children}
-      </div>
+      <button
+        className="back-to-street work-close"
+        type="button"
+        onClick={() => router.back()}
+      >
+        <TbX aria-hidden="true" /> 本を閉じる
+      </button>
+      {children}
     </dialog>
   );
 }

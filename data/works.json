@@ -57,7 +57,7 @@
     {
       "number": "16",
       "title": "Watson",
-      "category": "app",
+      "category": "site",
       "description": "対話型AIを作ってみた．既存のLLMを使うのはあまり面白くなかったので，LLM自作してみたい．",
       "technologies": ["HTML/CSS", "Python", "Ollama"],
       "isInDevelopment": false,
