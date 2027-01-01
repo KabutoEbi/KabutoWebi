@@ -1,7 +1,10 @@
 import Image from "next/image";
+import SceneImage from "../_components/SceneImage";
+import ExternalLink from "../_components/ExternalLink";
 import linksData from "../../data/links.json";
 import Arrow from "../_components/Arrow";
 import BackToStreetButton from "../_components/BackToStreetButton";
+import "./clothes.css";
 
 const racks = [
   [
@@ -21,11 +24,11 @@ export default function ClothesPage() {
   return (
     <main className="scene clothes">
       <h1 className="sr-only">Clothes</h1>
-      <Image src="/background/bg-clothes.png" alt="" width={900} height={1600} unoptimized loading="eager" />
+      <SceneImage src="/background/bg-clothes.png" />
       {racks.map(products => (
         <div className="clothes-rack" key={products[0].path}>
           {products.map(({ name, image, path }) => (
-            <a key={path} href={`${store}/${path}/s/white`} target="_blank" rel="noopener noreferrer">
+            <ExternalLink key={path} href={`${store}/${path}/s/white`}>
               <svg aria-hidden="true" viewBox="0 -34 270 130" stroke="black" strokeLinecap="round">
                 <path d="M115 0a20 20 0 1 1 20 20v16" fill="none" strokeWidth="12" />
                 <path d="M115 0a20 20 0 1 1 20 20v16" fill="none" stroke="#ccc" strokeWidth="6" />
@@ -37,15 +40,15 @@ export default function ClothesPage() {
                 />
               </svg>
               <Image src={`/clothes/${image}.png`} alt={name} width={1024} height={1024} sizes="min(30vw, 17dvh, 270px)" />
-            </a>
+            </ExternalLink>
           ))}
         </div>
       ))}
       <nav className="clothes-links">
         <BackToStreetButton />
-        <a href={store} className="back-to-street" target="_blank" rel="noopener noreferrer">
+        <ExternalLink href={store} className="back-to-street">
           SUZURIで見る <Arrow />
-        </a>
+        </ExternalLink>
       </nav>
     </main>
   );

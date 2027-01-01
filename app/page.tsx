@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import SceneImage from "./_components/SceneImage";
 import StreetSky from "./_components/StreetSky";
 import { destinations } from "./_components/navigation";
 
@@ -7,14 +7,10 @@ export default function Home() {
   return (
     <main className="scene">
       <StreetSky />
-      <Image
+      <SceneImage
         className="home-map"
         src="/background/bg-map.png"
         alt="左から青がAbout、緑がClothes、オレンジがLinks、ピンクがWorks"
-        width={900}
-        height={1600}
-        unoptimized
-        loading="eager"
       />
       <nav className="home-menu" aria-label="建物からページを選ぶ">
         {destinations.map(({ href, label }) => (

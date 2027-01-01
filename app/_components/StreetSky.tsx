@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { TbMoon, TbSun } from "react-icons/tb";
+import SceneImage from "./SceneImage";
 
 const darkMode = "(prefers-color-scheme: dark)";
 const nightImage = "/background/bg-nightly.png";
@@ -14,14 +14,7 @@ export default function StreetSky() {
     <>
       <picture>
         {night === undefined && <source media={darkMode} srcSet={nightImage} />}
-        <Image
-          src={night ? nightImage : "/background/bg-daily.png"}
-          alt=""
-          width={900}
-          height={1600}
-          unoptimized
-          loading="eager"
-        />
+        <SceneImage src={night ? nightImage : "/background/bg-daily.png"} />
       </picture>
       <button
         type="button"

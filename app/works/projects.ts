@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { notFound } from "next/navigation";
 import data from "../../data/works.json";
-import type { Work } from "./types";
+import { categoryLabels, type Work, type WorkCategory } from "./types";
 
 function findWorkImage(number: string) {
   for (const extension of ["png", "jpg", "jpeg", "webp"]) {
@@ -13,10 +13,19 @@ function findWorkImage(number: string) {
   }
 }
 
-export const works = data.works.map(work => ({
-  ...work,
-  id: work.title.replaceAll(" ", "-"),
-})) as Work[];
+function isWorkCategory(value: string): value is WorkCategory {
+  return Object.hasOwn(categoryLabels, value);
+}
+
+export const works = data.works.map((work): Work => {
+  const id = work.title.replaceAll(" ", "-");
+  return {
+    ...work,
+    id,
+    href: `/works/${encodeURIComponent(id)}`,
+    category: isWorkCategory(work.category) ? work.category : "other",
+  };
+});
 
 // Check public/Works at render time so a refresh picks up newly added images in development.
 export function withWorkImage(work: Work): Work {

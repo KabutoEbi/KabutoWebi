@@ -1,0 +1,24 @@
+/* Clothes */
+.clothes { container-type: inline-size; }
+.clothes-rack, .clothes-links {
+  position: absolute;
+  inset-inline: 5%;
+  display: flex;
+  justify-content: space-evenly;
+}
+/* Pole centers on the 900 × 1600 background are at y=450 and y=830. */
+.clothes-rack { top: 28.125%; }
+.clothes-rack + .clothes-rack { top: 51.875%; }
+.clothes-rack a {
+  position: relative;
+  width: 30cqw;
+  padding-top: 1.5cqw;
+  transform-origin: top center;
+  transition: transform .18s;
+}
+.clothes-rack + .clothes-rack a { padding-top: 0; }
+.clothes-rack svg { position: absolute; top: -3.78cqw; width: 100%; }
+.clothes-rack a:is(:hover, :focus-visible) { transform: rotate(-3deg); outline-color: black; }
+.clothes-rack img { position: relative; width: 100%; height: auto; }
+.clothes-links { bottom: 14%; font-size: min(3.6cqw, 22px); }
+.clothes-links a[target="_blank"] .arrow { transform: rotate(-45deg); }

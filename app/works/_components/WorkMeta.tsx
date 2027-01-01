@@ -1,12 +1,4 @@
-import type { Work, WorkCategory } from "../types";
-
-const categoryLabels: Readonly<Record<WorkCategory, string>> = {
-  hardware: "ハード",
-  game: "ゲーム",
-  site: "サイト",
-  app: "アプリ",
-  other: "その他",
-};
+import { categoryLabels, type Work } from "../types";
 
 export default function WorkMeta({ work }: { work: Work }) {
   return (

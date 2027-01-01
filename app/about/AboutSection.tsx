@@ -1,41 +1,59 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { TbChevronRight, TbX } from "react-icons/tb";
+import { useRef, useState, type ReactNode } from "react";
+import Arrow from "../_components/Arrow";
 
 type Props = {
   title: string;
-  icon: ReactNode;
+  item: string;
+  putDown: string;
+  preview?: ReactNode;
+  back?: ReactNode;
   children: ReactNode;
 };
 
-export default function AboutSection({ title, icon, children }: Props) {
+export default function AboutSection({ title, item, putDown, preview, back, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [flipped, setFlipped] = useState(false);
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        {icon}
-        {title}
-        <TbChevronRight aria-hidden="true" />
+      <button
+        type="button"
+        className={`office-item ${item}`}
+        aria-label={title}
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+      >
+        <span className="office-marker" aria-hidden="true">▼</span>
+        {preview}
       </button>
       <dialog
         ref={dialog}
         aria-label={title}
-        className="about-dialog"
+        className={`about-dialog ${item}-detail`}
+        onClose={() => setFlipped(false)}
         onClick={event => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
         <section>
-          <header>
-            <h2>{title}</h2>
-            <button type="button" aria-label="閉じる" onClick={() => dialog.current?.close()}>
-              <TbX aria-hidden="true" />
+          {flipped ? back : children}
+          {back && (
+            <button
+              type="button"
+              className="flip-photo"
+              aria-label={flipped ? "写真に戻す" : "裏返す"}
+              onClick={() => setFlipped(value => !value)}
+            >
+              {flipped ? "↩︎" : "↪︎"}
             </button>
-          </header>
-          {children}
+          )}
         </section>
+        <button type="button" className="back-to-street about-back" onClick={() => dialog.current?.close()}>
+          <Arrow />
+          {putDown}
+        </button>
       </dialog>
     </>
   );

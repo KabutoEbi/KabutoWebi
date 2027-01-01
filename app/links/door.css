@@ -1,0 +1,47 @@
+/* White notice on bg-door.png: x 164–736, y 253–1041. */
+.door { container-type: inline-size; }
+.door-notice {
+  position: absolute;
+  inset: 15.8125% 18.25% auto;
+  height: 49.25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #121212;
+  font-size: 4cqw;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.door-notice h1 {
+  margin-block: 1.5cqw;
+  color: #bd1717;
+  font-size: 10.5cqw;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-indent: .08em;
+}
+.door-notice h2 {
+  width: 82%;
+  margin-top: 4cqw;
+  padding-top: 3cqw;
+  border-top: .35cqw dashed #777;
+  text-align: center;
+  font-size: 4.4cqw;
+  letter-spacing: .06em;
+}
+.door-notice ul { margin-top: 1cqw; list-style: none; text-align: center; }
+.door-notice a {
+  display: block;
+  padding: .65cqw 3cqw;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.door-notice a:is(:hover, :focus-visible) { color: #005bb5; outline-color: currentColor; }
+.door-back {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  translate: -50% 0;
+  font-size: clamp(14px, 4cqw, 24px);
+}

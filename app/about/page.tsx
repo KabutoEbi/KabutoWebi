@@ -1,14 +1,14 @@
-import "./about.css";
 import Image from "next/image";
-import { TbBike, TbCode, TbMap2, TbTrophy } from "react-icons/tb";
+import SceneImage from "../_components/SceneImage";
 import profileData from "../../data/manager.json";
 import iconImage from "../../public/images/icon.png";
 import roadbikeImage from "../../public/images/roadbike.png";
 import BackToStreetButton from "../_components/BackToStreetButton";
 import TechnologyIcon from "../_components/TechnologyIcon";
+import TravelMap from "./TravelMap";
 import AboutSection from "./AboutSection";
 import CopyEmailButton from "./CopyEmailButton";
-import PrefectureTravelList from "./PrefectureTravelList";
+import "./about.css";
 
 const emailAddress = "kabutoebi1729@gmail.com";
 
@@ -37,58 +37,64 @@ function InfoTable({ rows, showIcons = false }: { rows: readonly InfoRow[]; show
 export default function AboutPage() {
   return (
     <main className="scene about">
-      <Image src="/background/bg-about.webp" alt="" width={992} height={1586} unoptimized loading="eager" />
-      <section className="profile-note" aria-labelledby="profile-name">
-        <header className="profile-header">
-          <Image src={iconImage} alt="" sizes="min(24vw, 13.5dvh, 216px)" loading="eager" />
-          <div>
-            <p>About</p>
-            <h1 id="profile-name">KabutoEbi</h1>
+      <h1 className="sr-only">About KabutoEbi</h1>
+      <SceneImage src="/background/bg-about.png" />
+
+      <AboutSection item="office-profile" title="自己紹介" putDown="紙を置く">
+        <div className="profile-paper">
+          <div className="profile-header">
+            <Image src={iconImage} alt="" sizes="90px" />
+            <h3>KabutoEbi</h3>
           </div>
-        </header>
-        <div className="profile-bio">
-          {profileData.profile.map(line => <p key={line}>{line}</p>)}
-        </div>
-        <div className="profile-contact" id="contact">
-          <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
-          <CopyEmailButton email={emailAddress} />
-        </div>
-        <div className="profile-menu">
-          <AboutSection title="Awards" icon={<TbTrophy aria-hidden="true" />}>
-            <dl className="profile-awards">
-              {profileData.awards.map(award => (
-                <div key={award.label}>
-                  <dt>{award.label}</dt>
-                  <dd>{award.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </AboutSection>
-          <AboutSection title="Skills" icon={<TbCode aria-hidden="true" />}>
+          <div className="profile-bio">
+            {profileData.profile.map(line => <p key={line}>{line}</p>)}
+          </div>
+          <div className="profile-skills">
+            <h3>スキル</h3>
             <InfoTable rows={profileData.techStack} showIcons />
-          </AboutSection>
-          <AboutSection title="Road Bike" icon={<TbBike aria-hidden="true" />}>
-            <Image
-              alt="LOUIS GARNEAU AXISのロードバイク"
-              className="bike-photo"
-              sizes="(max-width: 540px) 82vw, 460px"
-              src={roadbikeImage}
-            />
-            <dl className="riding-stats" aria-label="ライディングデータ">
-              {profileData.ridingData.map(row => (
-                <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
-              ))}
-            </dl>
-            <h3>スペック</h3>
-            <InfoTable rows={profileData.bikeSpecs} />
-            <p>そろそろ新しいの欲しい</p>
-          </AboutSection>
-          <AboutSection title="Travel Log" icon={<TbMap2 aria-hidden="true" />}>
-            <p>訪れた都道府県 <strong>{profileData.visitedPrefectures.length} / 47</strong></p>
-            <PrefectureTravelList visited={profileData.visitedPrefectures} />
-          </AboutSection>
+          </div>
+          <aside className="email-note">
+            <h3>メールアドレス</h3>
+            <div className="profile-contact" id="contact">
+              <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+              <CopyEmailButton email={emailAddress} />
+            </div>
+          </aside>
         </div>
-      </section>
+      </AboutSection>
+
+      <AboutSection
+        item="office-bike"
+        title="ロードバイク"
+        putDown="写真を置く"
+        back={
+          <div className="bike-info" style={{ aspectRatio: roadbikeImage.width / roadbikeImage.height }}>
+            <InfoTable rows={profileData.bikeSpecs} />
+          </div>
+        }
+      >
+        <Image
+          alt="LOUIS GARNEAU AXISのロードバイク"
+          className="bike-photo"
+          unoptimized
+          src={roadbikeImage}
+        />
+      </AboutSection>
+
+      <TravelMap visitedPrefectures={profileData.visitedPrefectures} />
+
+      <AboutSection item="office-awards" title="Awards" putDown="表彰状を置く">
+        <h2>表彰状</h2>
+        <dl className="profile-awards">
+          {profileData.awards.map(award => (
+            <div key={award.label}>
+              <dt>{award.label}</dt>
+              <dd>{award.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </AboutSection>
+
       <BackToStreetButton className="about-back" />
     </main>
   );

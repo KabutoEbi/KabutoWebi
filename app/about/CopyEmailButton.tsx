@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TbCheck, TbCopy } from "react-icons/tb";
 
 const messages = {
@@ -13,11 +13,16 @@ export default function CopyEmailButton({ email }: { email: string }) {
   const [status, setStatus] = useState<keyof typeof messages>("idle");
   const Icon = status === "copied" ? TbCheck : TbCopy;
 
+  useEffect(() => {
+    if (status === "idle") return;
+    const timer = window.setTimeout(() => setStatus("idle"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
       setStatus("copied");
-      window.setTimeout(() => setStatus("idle"), 2000);
     } catch {
       setStatus("error");
     }
