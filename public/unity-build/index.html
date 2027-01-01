@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | StackStones</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <style>
@@ -112,16 +111,16 @@
         }
     </style>
 </head>
-<body class="m-0 min-h-screen overflow-hidden bg-[#231f20]">
-    <div id="unity-container" class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <canvas id="unity-canvas" class="block bg-[#231f20]" width="960" height="600" tabindex="-1"></canvas>
-        <div id="unity-loading-bar" class="absolute left-1/2 top-1/2 hidden w-[300px] -translate-x-1/2 -translate-y-1/2 text-center">
-            <img src="TemplateData/unity-logo-dark.png" alt="Unity" class="mx-auto mb-5 h-auto w-[154px]">
+<body>
+    <div id="unity-container">
+        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+        <div id="unity-loading-bar">
+            <img src="TemplateData/unity-logo-dark.png" alt="Unity">
             <div id="unity-progress-bar-empty">
-                <div id="unity-progress-bar-full" class="h-full w-0 bg-white transition-[width] duration-100"></div>
+                <div id="unity-progress-bar-full"></div>
             </div>
         </div>
-        <div id="unity-warning" class="absolute left-1/2 top-[5%] hidden w-full -translate-x-1/2 text-center"></div>
+        <div id="unity-warning"></div>
     </div>
     <script>
         const container = document.querySelector("#unity-container");

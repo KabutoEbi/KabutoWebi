@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TbChevronLeft } from "react-icons/tb";
 
 export default function BackLink() {
   return (
@@ -7,15 +8,7 @@ export default function BackLink() {
       className="back-link"
       href="/works"
     >
-      <svg className="size-7" aria-hidden="true" fill="none" viewBox="0 0 24 24">
-        <path
-          d="M15 18 9 12l6-6"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-        />
-      </svg>
+      <TbChevronLeft className="size-7" aria-hidden="true" />
     </Link>
   );
 }

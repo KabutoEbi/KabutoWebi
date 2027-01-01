@@ -1,4 +1,4 @@
-export type WorkLink = {
+type WorkLink = {
   label: string;
   url: string;
   isExternal: boolean;

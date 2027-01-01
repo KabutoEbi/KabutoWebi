@@ -9,7 +9,8 @@ import TechnologyIcon from "../_components/TechnologyIcon";
 import AboutSection from "./AboutSection";
 import CopyEmailButton from "./CopyEmailButton";
 import PrefectureTravelList from "./PrefectureTravelList";
-import { emailAddress } from "./constants";
+
+const emailAddress = "kabutoebi1729@gmail.com";
 
 type InfoRow = { label: string; value: string };
 
@@ -50,7 +51,7 @@ export default function AboutPage() {
         </div>
         <div className="profile-contact" id="contact">
           <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
-          <CopyEmailButton />
+          <CopyEmailButton email={emailAddress} />
         </div>
         <div className="profile-menu">
           <AboutSection title="Awards" icon={<TbTrophy aria-hidden="true" />}>

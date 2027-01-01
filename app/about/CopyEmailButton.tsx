@@ -1,17 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { emailAddress } from "./constants";
+import { TbCheck, TbCopy } from "react-icons/tb";
 
-type CopyStatus = "idle" | "copied" | "error";
+const messages = {
+  idle: "コピー",
+  copied: "コピーしました",
+  error: "コピーできませんでした",
+};
 
-export default function CopyEmailButton() {
-  const [status, setStatus] = useState<CopyStatus>("idle");
-  const copied = status === "copied";
+export default function CopyEmailButton({ email }: { email: string }) {
+  const [status, setStatus] = useState<keyof typeof messages>("idle");
+  const Icon = status === "copied" ? TbCheck : TbCopy;
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(emailAddress);
+      await navigator.clipboard.writeText(email);
       setStatus("copied");
       window.setTimeout(() => setStatus("idle"), 2000);
     } catch {
@@ -19,56 +23,15 @@ export default function CopyEmailButton() {
     }
   }
 
-  const label =
-    status === "copied"
-      ? "メールアドレスをコピーしました"
-      : status === "error"
-        ? "メールアドレスをコピーできませんでした"
-        : "メールアドレスをコピー";
-  const title =
-    status === "copied"
-      ? "コピーしました"
-      : status === "error"
-        ? "コピーできませんでした"
-        : "コピー";
-
   return (
     <button
-      aria-label={label}
+      aria-label={`メールアドレスを${messages[status]}`}
       className="copy-email"
       onClick={copyEmail}
-      title={title}
+      title={messages[status]}
       type="button"
     >
-      {copied ? (
-        <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" className="size-5">
-          <path
-            d="m5 12 4 4L19 6"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-          />
-        </svg>
-      ) : (
-        <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" className="size-5">
-          <rect
-            height="13"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="2"
-            width="13"
-            x="8"
-            y="8"
-          />
-          <path
-            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2"
-          />
-        </svg>
-      )}
+      <Icon aria-hidden="true" className="size-5" />
     </button>
   );
 }

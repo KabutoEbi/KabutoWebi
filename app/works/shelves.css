@@ -77,10 +77,18 @@
   outline-color: #ffeb83;
 }
 .work-book h2 {
-  writing-mode: vertical-rl;
-  width: 100%;
-  height: 100%;
+  position: relative;
+  place-self: stretch;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.work-book h2 > span {
+  position: absolute;
+  inset: .4cqw 0;
+  writing-mode: vertical-rl;
   align-content: center;
   font-size: 4.2cqw;
   font-weight: 800;
@@ -89,13 +97,16 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+.tech-list li { display: inline-flex; align-items: center; }
+.tech-list svg { flex-shrink: 0; }
 .work-book .tech-list {
+  display: flex;
+  flex-wrap: wrap;
   width: 100%;
   align-content: center;
   justify-content: center;
   gap: .5cqw;
 }
-.work-book .tech-list li { color: inherit; }
 .work-book .tech-list svg { width: 3.35cqw; height: 3.35cqw; }
 
 .shelf-nav {
@@ -250,9 +261,8 @@ html:has(.work-dialog[open]) { overflow: hidden; }
 .book-page .tech-list {
   display: grid;
   gap: .25em;
-  font-size: 1em;
 }
-.book-page .tech-list li { color: inherit; gap: .55em; }
+.book-page .tech-list li { gap: .55em; }
 .book-page .tech-list svg { width: 1.25em; height: 1.25em; }
 .work-links a {
   display: flex;
@@ -266,4 +276,5 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   text-underline-offset: .2em;
 }
 .work-links a:is(:hover, :focus-visible) { color: #a12e21; outline-color: currentColor; }
+.work-links a[target="_blank"] .arrow { transform: rotate(-45deg); }
 .work-links .arrow { flex: none; width: 1.2em; height: auto; }

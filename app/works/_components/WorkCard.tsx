@@ -5,20 +5,29 @@ import Technologies from "./Technologies";
 
 export default function WorkCard({ work }: { work: Work }) {
   const href = `/works/${encodeURIComponent(work.id)}`;
-  const title = useRef<HTMLHeadingElement>(null);
+  const title = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
-    const heading = title.current!;
-    // Measure the rendered text since Japanese and Latin glyphs occupy different lengths.
-    const observer = new ResizeObserver(() => {
-      heading.style.removeProperty("font-size");
-      let size = parseFloat(getComputedStyle(heading).fontSize);
-      while (size > 1 && (heading.scrollWidth > heading.clientWidth || heading.scrollHeight > heading.clientHeight)) {
-        size -= .5;
-        heading.style.fontSize = `${size}px`;
+    const text = title.current!;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+
+    // Measure the glyphs against the fixed slot, including overflow above vertical text.
+    function fitTitle() {
+      text.style.removeProperty("font-size");
+      const slot = text.getBoundingClientRect();
+      if (!slot.width || !slot.height) return;
+      let size = parseFloat(getComputedStyle(text).fontSize);
+      while (size > 1) {
+        const bounds = range.getBoundingClientRect();
+        if (bounds.top >= slot.top && bounds.bottom <= slot.bottom && text.scrollWidth <= text.clientWidth) break;
+        size -= 0.5;
+        text.style.fontSize = `${size}px`;
       }
-    });
-    observer.observe(heading);
+    }
+
+    const observer = new ResizeObserver(fitTitle);
+    observer.observe(text);
     return () => observer.disconnect();
   }, [work.title]);
 
@@ -34,10 +43,12 @@ export default function WorkCard({ work }: { work: Work }) {
           window.history.pushState(null, "", href);
         }}
       >
-        <h2 ref={title}>
-          {work.title.split(/(?<=_)/).map((part, index) => (
-            <Fragment key={index}>{part}<wbr /></Fragment>
-          ))}
+        <h2>
+          <span ref={title}>
+            {work.title.split(/(?<=_)/).map((part, index) => (
+              <Fragment key={index}>{part}<wbr /></Fragment>
+            ))}
+          </span>
         </h2>
         <Technologies items={work.technologies} />
       </Link>

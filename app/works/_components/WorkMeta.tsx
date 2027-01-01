@@ -1,6 +1,6 @@
 import type { Work, WorkCategory } from "../types";
 
-export const categoryLabels: Readonly<Record<WorkCategory, string>> = {
+const categoryLabels: Readonly<Record<WorkCategory, string>> = {
   hardware: "ハード",
   game: "ゲーム",
   site: "サイト",

@@ -6,7 +6,6 @@
   --muted: #a4a4aa;
   --line: #27272a;
   --panel: #141415;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 html, body {
@@ -212,13 +211,10 @@ body:has(.site-content > .scene) > :is(.site-header, .footer-inner) {
 .clothes-rack a:is(:hover, :focus-visible) { transform: rotate(-3deg); outline-color: black; }
 .clothes-rack img { position: relative; width: 100%; height: auto; }
 .clothes-links { bottom: 14%; font-size: min(3.6cqw, 22px); }
-.clothes-links a[target="_blank"] .arrow, .work-links a[target="_blank"] .arrow { transform: rotate(-45deg); }
+.clothes-links a[target="_blank"] .arrow { transform: rotate(-45deg); }
 
 h1, h2, h3 { font-weight: 600; letter-spacing: -.045em; line-height: 1.18; }
 
-.tech-list { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
-.tech-list li { display: inline-flex; align-items: center; gap: 9px; color: #dedee3; }
-.tech-list svg { width: 22px; height: 22px; flex-shrink: 0; }
 .back-link { border-radius: 50%; padding: 8px; flex-shrink: 0; border: 1px solid #414144; }
 .back-link:hover { background: var(--panel); }
 @media(max-width: 900px) {
